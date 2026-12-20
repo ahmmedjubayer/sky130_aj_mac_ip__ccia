@@ -1,0 +1,41 @@
+# allowlist: only what is needed to reproduce and verify the design
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/xschem/
+!/cace/
+!/netlist/
+!/layout/
+!/gds/
+!/docs/
+
+# cace: datasheets, templates, CACE scripts, run script only
+/cace/*
+!/cace/*.yaml
+!/cace/templates/
+!/cace/scripts/
+!/cace/run_cace.sh
+/cace/*_mcT.yaml
+/cace/templates/*
+!/cace/templates/*.sch
+
+# netlist: CACE-generated schematic netlists only
+/netlist/*
+!/netlist/schematic/
+
+# layout: sign-off scripts only
+/layout/cap_at_node.py
+
+# xschem: simulation outputs and old testbenches
+/xschem/simulations/
+/xschem/tb_old/
+
+# everywhere
+*.raw
+*.log
+*.data
+*.bak
+*.zip
+__pycache__/
+*.pyc

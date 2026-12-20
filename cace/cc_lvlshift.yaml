@@ -1,0 +1,181 @@
+# CACE datasheet: cc_lvlshift. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_lvlshift pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_lvlshift
+description: 1.8 V to 3.3 V level shifter with true and complement outputs.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  in:
+    display: in
+    type: signal
+    direction: input
+  out:
+    display: out
+    type: signal
+    direction: output
+  outb:
+    display: outb
+    type: signal
+    direction: output
+  vddd:
+    display: vddd
+    type: power
+    direction: inout
+  vdda:
+    display: vdda
+    type: power
+    direction: inout
+  vssd:
+    display: vssd
+    type: ground
+    direction: inout
+  vssa:
+    display: vssa
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  fin:
+    display: f_in
+    description: Input frequency
+    typical: 40000.0
+    unit: Hz
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 1.0e-13
+    unit: F
+  trc:
+    display: t_rise
+    description: Clock edge time
+    typical: 2.0e-09
+    unit: s
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  timing:
+    display: Delay and edges
+    description: All supply combinations
+    spec:
+      tmax:
+        display: Delay
+        unit: ns
+        maximum:
+          value: 15
+      dtc:
+        display: True vs complement
+        unit: ns
+        maximum:
+          value: 1.5
+      trise:
+        display: Rise time
+        unit: ns
+        typical:
+          value: 2
+        maximum:
+          value: 3.75
+      istat:
+        display: Static current
+        unit: nA
+        maximum:
+          value: 0.85
+    tool:
+      ngspice:
+        template: lvlshift_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - tpr
+        - tpf
+        - tmax
+        - dtc
+        - trise
+        - istat
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.63
+      vddd:
+        enumerate:
+        - 1.71
+        - 1.89
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

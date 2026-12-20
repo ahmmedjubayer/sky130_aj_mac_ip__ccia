@@ -1,0 +1,928 @@
+# CACE datasheet: cc_ccia_top. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_ccia_top pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_ccia_top
+description: Chopper-stabilized CCIA (40 dB, PGA x1..x10), SKY130. Top-level checks.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  vinp:
+    display: vinp
+    type: signal
+    direction: input
+  vinn:
+    display: vinn
+    type: signal
+    direction: input
+  clk_in:
+    display: clk_in
+    type: signal
+    direction: input
+  ana3:
+    display: ana3
+    type: signal
+    direction: input
+  vref:
+    display: vref
+    type: signal
+    direction: input
+  ibias:
+    display: ibias
+    type: signal
+    direction: input
+  afe_en:
+    display: afe_en
+    type: signal
+    direction: input
+  chop_en:
+    display: chop_en
+    type: signal
+    direction: input
+  rrl_en:
+    display: rrl_en
+    type: signal
+    direction: input
+  dsl_en:
+    display: dsl_en
+    type: signal
+    direction: input
+  dsl_rst:
+    display: dsl_rst
+    type: signal
+    direction: input
+  pga_gain1:
+    display: pga_gain1
+    type: signal
+    direction: input
+  pga_gain0:
+    display: pga_gain0
+    type: signal
+    direction: input
+  hpf_sel1:
+    display: hpf_sel1
+    type: signal
+    direction: input
+  hpf_sel0:
+    display: hpf_sel0
+    type: signal
+    direction: input
+  fchop_sel1:
+    display: fchop_sel1
+    type: signal
+    direction: input
+  fchop_sel0:
+    display: fchop_sel0
+    type: signal
+    direction: input
+  ib_trim1:
+    display: ib_trim1
+    type: signal
+    direction: input
+  ib_trim0:
+    display: ib_trim0
+    type: signal
+    direction: input
+  buf_en:
+    display: buf_en
+    type: signal
+    direction: input
+  amon_en:
+    display: amon_en
+    type: signal
+    direction: input
+  amon_sel1:
+    display: amon_sel1
+    type: signal
+    direction: input
+  amon_sel0:
+    display: amon_sel0
+    type: signal
+    direction: input
+  vtest_en:
+    display: vtest_en
+    type: signal
+    direction: input
+  ana0:
+    display: ana0
+    type: signal
+    direction: output
+  ana1:
+    display: ana1
+    type: signal
+    direction: output
+  ana2:
+    display: ana2
+    type: signal
+    direction: output
+  chop_mon:
+    display: chop_mon
+    type: signal
+    direction: output
+  clk_ok:
+    display: clk_ok
+    type: signal
+    direction: output
+  dsl_sat:
+    display: dsl_sat
+    type: signal
+    direction: output
+  out_clip:
+    display: out_clip
+    type: signal
+    direction: output
+  voutp_c:
+    display: voutp_c
+    type: signal
+    direction: output
+  voutn_c:
+    display: voutn_c
+    type: signal
+    direction: output
+  vocm_c:
+    display: vocm_c
+    type: signal
+    direction: output
+  vdda:
+    display: vdda
+    type: power
+    direction: inout
+  vddd:
+    display: vddd
+    type: power
+    direction: inout
+  vssa:
+    display: vssa
+    type: ground
+    direction: inout
+  vssd:
+    display: vssd
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  ib:
+    display: Ibias
+    description: Bias current into ibias
+    typical: 5.0e-06
+    unit: A
+  fclk:
+    display: f_CLK
+    description: CLK_IN frequency
+    typical: 640000.0
+    unit: Hz
+  g:
+    display: pga_gain
+    description: Code 0..3
+    typical: 0
+  fs:
+    display: fchop_sel
+    description: '0: /32, 1: /64, 2: /16'
+    typical: 0
+  hs:
+    display: hpf_sel
+    description: 0..3
+    typical: 3
+  tr:
+    display: ib_trim
+    description: Code 0..3
+    typical: 0
+  ce:
+    display: chop_en
+    description: 1 = chopping
+    typical: 1
+  rr:
+    display: rrl_en
+    description: ''
+    typical: 1
+  de:
+    display: dsl_en
+    description: ''
+    typical: 0
+  dr:
+    display: dsl_rst
+    description: ''
+    typical: 0
+  vd:
+    display: Vd
+    description: Differential input
+    typical: 0.01
+    unit: V
+  vicm:
+    display: Vicm
+    description: Input common mode
+    typical: 1.65
+    unit: V
+  tstop:
+    display: t_stop
+    description: Transient length
+    typical: 0.002
+    unit: s
+  trc:
+    display: t_rise
+    description: Clock edge time
+    typical: 2.0e-09
+    unit: s
+  fwhite:
+    display: fwhite
+    description: ''
+    typical: 20000.0
+  tstep:
+    display: tstep
+    description: ''
+    typical: 0.0001
+  trst:
+    display: trst
+    description: ''
+    typical: 5.0e-05
+  ios:
+    display: I_os
+    description: 'Forced OTA offset: DC current between the input-pair drains (test only)'
+    typical: 0
+    unit: A
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  gain:
+    display: Gain per PGA code
+    description: DC-coupled (dsl_en 0), 10 mV / gain input
+    spec:
+      gain_db:
+        display: Gain
+        unit: dB
+        maximum:
+          value: any
+      gerr_db:
+        display: Gain error
+        unit: dB
+        minimum:
+          value: -0.8
+        maximum:
+          value: 0.8
+    tool:
+      ngspice:
+        template: top_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gain_db
+        - gerr_db
+        - vos
+        - ripple
+        - idda
+        - iddd
+        - fch
+        - clkok
+        - vos_cc
+        - vos_pga
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      g:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+  offset:
+    display: Input offset (two-term)
+    description: 'Proposal test 5: inputs shorted, dsl_en 0, chop_en 1, rrl_en 1, output averaged and referred to
+      the input. Vos,RTI = Vos,FE + Vos,PGA x (1 + G)/(100 G): the front-end term (vos_cc, read at CCP/CCN) carries
+      the proposal''s 20 uV; the unchopped PGA term is specified referred to the PGA input (vos_pga); the pad value
+      (vos) is their sum'
+    spec:
+      vos_cc:
+        display: Input offset, front-end term
+        unit: µV
+        minimum:
+          value: -16
+        typical:
+          value: 3
+        maximum:
+          value: 16
+      vos_pga:
+        display: PGA offset referred to the PGA input
+        unit: mV
+        minimum:
+          value: -21
+        maximum:
+          value: 21
+      vos:
+        display: Input-referred offset at the pads (sum)
+        unit: µV
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: top_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gain_db
+        - gerr_db
+        - vos
+        - ripple
+        - idda
+        - iddd
+        - fch
+        - clkok
+        - vos_cc
+        - vos_pga
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      vd:
+        enumerate:
+        - 0
+      g:
+        enumerate:
+        - 0
+        - 3
+  offset_mc:
+    display: Input offset, two-term (Monte Carlo)
+    description: tt_mm, 30 seeds, dsl_en 0, x1
+    spec:
+      vos_cc:
+        display: Front-end term per seed
+        unit: µV
+        maximum:
+          value: any
+      vos_pga:
+        display: PGA term per seed
+        unit: mV
+        maximum:
+          value: any
+      vos_3sigma:
+        display: Front-end term, |mean| + 3σ
+        unit: µV
+        maximum:
+          value: 14
+      pga_3sigma:
+        display: PGA term, |mean| + 3σ
+        unit: mV
+        maximum:
+          value: 21
+    tool:
+      ngspice:
+        template: top_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gain_db
+        - gerr_db
+        - vos
+        - ripple
+        - idda
+        - iddd
+        - fch
+        - clkok
+        - vos_cc
+        - vos_pga
+        collate: seed
+        script: cace_mc_3sigma_2t.py
+        script_variables:
+        - vos_3sigma
+        - pga_3sigma
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      vd:
+        enumerate:
+        - 0
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
+  ripple:
+    display: Ripple suppression
+    description: Output ripple at fchop with rrl_en 0 and 1, OTA offset forced by ios; the script gives the ratio
+      in dB
+    spec:
+      ripple:
+        display: Ripple at fchop (amplitude)
+        unit: mV
+        maximum:
+          value: any
+      supp_db:
+        display: Suppression
+        unit: dB
+        minimum:
+          value: 26
+    tool:
+      ngspice:
+        template: top_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gain_db
+        - gerr_db
+        - vos
+        - ripple
+        - idda
+        - iddd
+        - fch
+        - clkok
+        - vos_cc
+        - vos_pga
+        collate: rr
+        script: cace_ripple_db.py
+        script_variables:
+        - supp_db
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      fs:
+        enumerate:
+        - 0
+        - 1
+        - 2
+      rr:
+        enumerate:
+        - 0
+        - 1
+      tstop:
+        enumerate:
+        - 0.004
+      ios:
+        enumerate:
+        - 4.4e-08
+  supply:
+    display: Supply currents
+    description: ''
+    spec:
+      idda:
+        display: VDDA current
+        unit: µA
+        maximum:
+          value: 293
+      iddd:
+        display: VDDD current
+        unit: µA
+        typical:
+          value: 5
+        maximum:
+          value: 12.75
+    tool:
+      ngspice:
+        template: top_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gain_db
+        - gerr_db
+        - vos
+        - ripple
+        - idda
+        - iddd
+        - fch
+        - clkok
+        - vos_cc
+        - vos_pga
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  noise:
+    display: Input-referred noise
+    description: Signal path CH1 to pads, choppers held in phase 1 (.noise); the chopped 0.1-10 Hz figure is the
+      white floor x sqrt(9.9)
+    spec:
+      vn_white:
+        display: White floor at fwhite
+        unit: nV/√Hz
+        typical:
+          value: 40
+        maximum:
+          value: 56
+      vn_lf_chop:
+        display: 0.1-10 Hz rms, chopped (estimate)
+        unit: µV
+        typical:
+          value: 0.13
+        maximum:
+          value: any
+      vn_1k:
+        display: 1 kHz, unchopped
+        unit: nV/√Hz
+        maximum:
+          value: any
+      vn_lf_unchop:
+        display: 0.1-10 Hz rms, unchopped
+        unit: µV
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: top_noise.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vn_white
+        - vn_1k
+        - vn_10
+        - vn_lf_chop
+        - vn_lf_unchop
+        - idda
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      g:
+        enumerate:
+        - 0
+        - 3
+      ib:
+        enumerate:
+        - 4.0e-06
+        - 5.0e-06
+        - 6.0e-06
+  hpf:
+    display: DC-servo high-pass corner
+    description: 'Step response, hpf_sel 10 and 11 (2.5 and 10 Hz): f_HP within 0.5x to 2x of nominal'
+    spec:
+      fhp:
+        display: f_HP
+        unit: Hz
+        maximum:
+          value: any
+      fhp_ratio:
+        display: f_HP / nominal
+        minimum:
+          value: 0.6
+        typical:
+          value: 1
+        maximum:
+          value: 1.6
+    tool:
+      ngspice:
+        template: top_hpf.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - fhp
+        - fhp_ratio
+        - va
+        - vb
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - 27
+      hs:
+        enumerate:
+        - 2
+        - 3
+  hpf_slow:
+    display: DC-servo high-pass corner, slow codes
+    description: 'hpf_sel 00 and 01 (0.16, 0.62 Hz): runs of 0.5 to 1 s simulated time, run overnight with pre-p
+      hpf_slow'
+    spec:
+      fhp:
+        display: f_HP
+        unit: Hz
+        maximum:
+          value: any
+      fhp_ratio:
+        display: f_HP / nominal
+        minimum:
+          value: 0.6
+        typical:
+          value: 1
+        maximum:
+          value: 1.6
+    tool:
+      ngspice:
+        template: top_hpf.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - fhp
+        - fhp_ratio
+        - va
+        - vb
+    conditions:
+      corner:
+        enumerate:
+        - tt
+      temperature:
+        enumerate:
+        - 27
+      hs:
+        enumerate:
+        - 0
+        - 1
+  clocks:
+    display: Clock monitor and clk_ok
+    description: chop_mon frequency per fchop_sel
+    spec:
+      fch:
+        display: fchop
+        unit: kHz
+        maximum:
+          value: any
+      clkok:
+        display: clk_ok
+        unit: V
+        minimum:
+          value: 1.6
+    tool:
+      ngspice:
+        template: top_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gain_db
+        - gerr_db
+        - vos
+        - ripple
+        - idda
+        - iddd
+        - fch
+        - clkok
+        - vos_cc
+        - vos_pga
+    conditions:
+      corner:
+        enumerate:
+        - tt
+      fs:
+        enumerate:
+        - 0
+        - 1
+        - 2
+  power_down:
+    display: Power-down current
+    description: afe_en = 0, CLK_IN running, IBIAS connected (the reference current itself is not counted), pad
+      load current removed; average over the last 50 us
+    spec:
+      ipd:
+        display: VDDA + VDDD current
+        unit: µA
+        maximum:
+          value: 0.8
+      idda_pd:
+        display: VDDA part
+        unit: µA
+        maximum:
+          value: any
+      iddd_pd:
+        display: VDDD part
+        unit: µA
+        maximum:
+          value: any
+      vib:
+        display: v(ibias)
+        unit: V
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: top_pd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - idda_pd
+        - iddd_pd
+        - ipd
+        - vib
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - 27
+        - 110
+      tstop:
+        enumerate:
+        - 0.00015
+  input_impedance:
+    display: Differential input impedance
+    description: 'DC differential input vd, dsl_en 0, chopping on: Zin = vd / average input current over the last
+      4 chopper periods (ideal 1/(2 fchop Ci) = 2.5 Mohm)'
+    spec:
+      zin:
+        display: Zin, differential
+        unit: kΩ
+        minimum:
+          value: 1000
+        typical:
+          value: 2000
+      idiff:
+        display: Input current
+        unit: nA
+        maximum:
+          value: any
+      icm:
+        display: Common-mode input current
+        unit: nA
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: top_zin.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - zin
+        - idiff
+        - icm
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - 27
+      vd:
+        enumerate:
+        - 0.01
+      tstop:
+        enumerate:
+        - 0.0004
+  offset_tolerance:
+    display: Electrode DC offset tolerance
+    description: 'dsl_en 1, hpf_sel 11: voff DC + 1 mVpp at 1 kHz, both differential; the DC servo integrator is
+      held at its settled value (20 voff) until 200 us, then released; gain at fsig over the last 1 ms against the
+      nominal gain. dsl_drift must stay small against 20 voff (about 4 h per run)'
+    spec:
+      gdrop_db:
+        display: Gain drop
+        unit: dB
+        maximum:
+          value: 0.8
+      gain_db:
+        display: Gain at fsig
+        unit: dB
+        maximum:
+          value: any
+      vo_dc:
+        display: Output DC
+        unit: mV
+        maximum:
+          value: any
+      vdsl_b:
+        display: DC servo output, diff
+        unit: V
+        maximum:
+          value: any
+      dsl_drift:
+        display: DC servo drift over the window
+        unit: mV
+        maximum:
+          value: any
+      sat:
+        display: dsl_sat average
+        unit: V
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: top_offtol.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gain_db
+        - gdrop_db
+        - vo_dc
+        - vdsl_b
+        - dsl_drift
+        - sat
+    conditions:
+      corner:
+        enumerate:
+        - tt
+      temperature:
+        enumerate:
+        - 27
+      voff:
+        enumerate:
+        - -0.03
+        - 0.03
+      vs:
+        enumerate:
+        - 0.0005
+      fsig:
+        enumerate:
+        - 1000.0
+      tstop:
+        enumerate:
+        - 0.0025
+      hs:
+        enumerate:
+        - 3
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

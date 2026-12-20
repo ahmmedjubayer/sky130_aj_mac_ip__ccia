@@ -1,0 +1,344 @@
+# CACE datasheet: cc_pga. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_pga pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_pga
+description: Resistive PGA x1/x2/x5/x10.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  ip:
+    display: ip
+    type: signal
+    direction: input
+  in:
+    display: in
+    type: signal
+    direction: input
+  op:
+    display: op
+    type: signal
+    direction: output
+  'on':
+    display: 'on'
+    type: signal
+    direction: output
+  ibias:
+    display: ibias
+    type: signal
+    direction: input
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vcm:
+    display: vcm
+    type: signal
+    direction: input
+  e0:
+    display: e0
+    type: signal
+    direction: input
+  e1:
+    display: e1
+    type: signal
+    direction: input
+  e2:
+    display: e2
+    type: signal
+    direction: input
+  e3:
+    display: e3
+    type: signal
+    direction: input
+  e0b:
+    display: e0b
+    type: signal
+    direction: input
+  e1b:
+    display: e1b
+    type: signal
+    direction: input
+  e2b:
+    display: e2b
+    type: signal
+    direction: input
+  e3b:
+    display: e3b
+    type: signal
+    direction: input
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  ib:
+    display: Ibias
+    description: Bias current into ibias
+    typical: 2.5e-06
+    unit: A
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 5.0e-12
+    unit: F
+  code:
+    display: code
+    description: PGA gain code 0..3 (x1 x2 x5 x10)
+    typical: 0
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  gain:
+    display: Gain steps
+    description: DC transfer per code, +-1 V out
+    spec:
+      g:
+        display: Gain
+        maximum:
+          value: any
+      gerr:
+        display: Gain error
+        unit: '%'
+        minimum:
+          value: -0.5
+        maximum:
+          value: 0.5
+      inl:
+        display: Non-linearity, full scale
+        unit: '%'
+        maximum:
+          value: 0.24
+      ocm_err:
+        display: Output CM error
+        unit: mV
+        minimum:
+          value: -16
+        maximum:
+          value: 16
+      idd:
+        display: Supply current
+        unit: µA
+        typical:
+          value: 40
+        maximum:
+          value: 55.25
+    tool:
+      ngspice:
+        template: pga_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - g
+        - gerr
+        - inl
+        - ocm_err
+        - idd
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      code:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+  bandwidth:
+    display: Bandwidth
+    description: -3 dB and peaking, 5 pF load
+    spec:
+      f3db:
+        display: -3 dB bandwidth
+        unit: kHz
+        minimum:
+          value: 25
+      peak_db:
+        display: Peaking
+        unit: dB
+        maximum:
+          value: 1.0
+    tool:
+      ngspice:
+        template: pga_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - a_db
+        - f3db
+        - peak_db
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      code:
+        enumerate:
+        - 3
+  thd:
+    display: THD
+    description: 1 kHz, +-1 V differential output, every code
+    spec:
+      thd:
+        display: THD
+        unit: '%'
+        maximum:
+          value: 0.24
+      amp:
+        display: Output amplitude, differential
+        unit: V
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: pga_thd.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - thd
+        - amp
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.63
+      code:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+  offset_mc:
+    display: Output offset (Monte Carlo)
+    description: 'Run tb_pga_dc with tt_mm: ocm and the gain path; the differential offset with buffers is checked
+      at the top level'
+    spec:
+      gerr:
+        display: Gain error per seed
+        unit: '%'
+        minimum:
+          value: -0.5
+        maximum:
+          value: 0.5
+    tool:
+      ngspice:
+        template: pga_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - g
+        - gerr
+        - inl
+        - ocm_err
+        - idd
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      code:
+        enumerate:
+        - 0
+        - 3
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

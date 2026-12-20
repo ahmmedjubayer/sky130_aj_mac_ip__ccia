@@ -1,0 +1,458 @@
+# CACE datasheet: cc_ctrl. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_ctrl pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_ctrl
+description: Control decode, enables and level shifters.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  clk_in:
+    display: clk_in
+    type: signal
+    direction: input
+  afe_en:
+    display: afe_en
+    type: signal
+    direction: input
+  rrl_en:
+    display: rrl_en
+    type: signal
+    direction: input
+  dsl_en:
+    display: dsl_en
+    type: signal
+    direction: input
+  dsl_rst:
+    display: dsl_rst
+    type: signal
+    direction: input
+  buf_en:
+    display: buf_en
+    type: signal
+    direction: input
+  vtest_en:
+    display: vtest_en
+    type: signal
+    direction: input
+  amon_en:
+    display: amon_en
+    type: signal
+    direction: input
+  pga_gain1:
+    display: pga_gain1
+    type: signal
+    direction: input
+  pga_gain0:
+    display: pga_gain0
+    type: signal
+    direction: input
+  amon_sel1:
+    display: amon_sel1
+    type: signal
+    direction: input
+  amon_sel0:
+    display: amon_sel0
+    type: signal
+    direction: input
+  ib_trim1:
+    display: ib_trim1
+    type: signal
+    direction: input
+  ib_trim0:
+    display: ib_trim0
+    type: signal
+    direction: input
+  clk:
+    display: clk
+    type: signal
+    direction: output
+  afe_h:
+    display: afe_h
+    type: signal
+    direction: output
+  afe_hb:
+    display: afe_hb
+    type: signal
+    direction: output
+  rrl_h:
+    display: rrl_h
+    type: signal
+    direction: output
+  rrl_hb:
+    display: rrl_hb
+    type: signal
+    direction: output
+  rst_h:
+    display: rst_h
+    type: signal
+    direction: output
+  rst_hb:
+    display: rst_hb
+    type: signal
+    direction: output
+  buf_h:
+    display: buf_h
+    type: signal
+    direction: output
+  buf_hb:
+    display: buf_hb
+    type: signal
+    direction: output
+  vt_h:
+    display: vt_h
+    type: signal
+    direction: output
+  vt_hb:
+    display: vt_hb
+    type: signal
+    direction: output
+  amen_h:
+    display: amen_h
+    type: signal
+    direction: output
+  amen_hb:
+    display: amen_hb
+    type: signal
+    direction: output
+  pe0:
+    display: pe0
+    type: signal
+    direction: output
+  pe1:
+    display: pe1
+    type: signal
+    direction: output
+  pe2:
+    display: pe2
+    type: signal
+    direction: output
+  pe3:
+    display: pe3
+    type: signal
+    direction: output
+  pe0b:
+    display: pe0b
+    type: signal
+    direction: output
+  pe1b:
+    display: pe1b
+    type: signal
+    direction: output
+  pe2b:
+    display: pe2b
+    type: signal
+    direction: output
+  pe3b:
+    display: pe3b
+    type: signal
+    direction: output
+  ae0:
+    display: ae0
+    type: signal
+    direction: output
+  ae1:
+    display: ae1
+    type: signal
+    direction: output
+  ae2:
+    display: ae2
+    type: signal
+    direction: output
+  ae3:
+    display: ae3
+    type: signal
+    direction: output
+  ae0b:
+    display: ae0b
+    type: signal
+    direction: output
+  ae1b:
+    display: ae1b
+    type: signal
+    direction: output
+  ae2b:
+    display: ae2b
+    type: signal
+    direction: output
+  ae3b:
+    display: ae3b
+    type: signal
+    direction: output
+  t1:
+    display: t1
+    type: signal
+    direction: output
+  t2:
+    display: t2
+    type: signal
+    direction: output
+  t3:
+    display: t3
+    type: signal
+    direction: output
+  vddd:
+    display: vddd
+    type: power
+    direction: inout
+  vdda:
+    display: vdda
+    type: power
+    direction: inout
+  vssd:
+    display: vssd
+    type: ground
+    direction: inout
+  vssa:
+    display: vssa
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  pg:
+    display: pga_gain
+    description: Code 0..3
+    typical: 0
+  asel:
+    display: amon_sel
+    description: Code 0..3
+    typical: 0
+  tr:
+    display: ib_trim
+    description: Code 0..3
+    typical: 0
+  afe:
+    display: afe_en
+    description: ''
+    typical: 1
+  rrl:
+    display: rrl_en
+    description: ''
+    typical: 1
+  dsl:
+    display: dsl_en
+    description: ''
+    typical: 1
+  drst:
+    display: dsl_rst
+    description: ''
+    typical: 0
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  pga_decode:
+    display: pga_gain decode
+    description: ''
+    spec:
+      pe_on:
+        display: Selected enable
+        unit: V
+        minimum:
+          value: 3.2
+      pe_off:
+        display: Others, sum
+        unit: V
+        maximum:
+          value: 0.1
+      idd_d:
+        display: Static VDDD current
+        unit: µA
+        maximum:
+          value: 0.85
+    tool:
+      ngspice:
+        template: ctrl_op.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - pe_on
+        - pe_off
+        - ae_on
+        - ae_off
+        - t_err
+        - rst_err
+        - idd_d
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      pg:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+  amon_decode:
+    display: amon_sel decode
+    description: ''
+    spec:
+      ae_on:
+        display: Selected enable
+        unit: V
+        minimum:
+          value: 3.2
+      ae_off:
+        display: Others, sum
+        unit: V
+        maximum:
+          value: 0.1
+    tool:
+      ngspice:
+        template: ctrl_op.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - pe_on
+        - pe_off
+        - ae_on
+        - ae_off
+        - t_err
+        - rst_err
+        - idd_d
+    conditions:
+      corner:
+        enumerate:
+        - tt
+      asel:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+  trim_decode:
+    display: ib_trim decode
+    description: ''
+    spec:
+      t_err:
+        display: t1..t3 error, sum
+        unit: V
+        maximum:
+          value: 0.1
+    tool:
+      ngspice:
+        template: ctrl_op.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - pe_on
+        - pe_off
+        - ae_on
+        - ae_off
+        - t_err
+        - rst_err
+        - idd_d
+    conditions:
+      corner:
+        enumerate:
+        - tt
+      tr:
+        enumerate:
+        - 0
+        - 1
+        - 2
+        - 3
+  reset_logic:
+    display: DSL reset logic
+    description: rst = dsl_rst OR NOT dsl_en OR NOT afe_en
+    spec:
+      rst_err:
+        display: rst error
+        unit: V
+        maximum:
+          value: 0.1
+    tool:
+      ngspice:
+        template: ctrl_op.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - pe_on
+        - pe_off
+        - ae_on
+        - ae_off
+        - t_err
+        - rst_err
+        - idd_d
+    conditions:
+      corner:
+        enumerate:
+        - tt
+      afe:
+        enumerate:
+        - 0
+        - 1
+      dsl:
+        enumerate:
+        - 0
+        - 1
+      drst:
+        enumerate:
+        - 0
+        - 1
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

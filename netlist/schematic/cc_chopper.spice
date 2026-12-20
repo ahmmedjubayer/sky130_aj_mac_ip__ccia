@@ -1,0 +1,20 @@
+** sch_path: /foss/designs/sky130_aj_mac_ip__ccia/xschem/cc_chopper.sch
+.subckt cc_chopper ip in op on c1 c1b c2 c2b vdd vss
+*.PININFO ip:B in:B op:B on:B c1:I c1b:I c2:I c2b:I vdd:B vss:B
+xs1 ip op c1 c1b vdd vss cc_tgate_ch
+xs2 in on c1 c1b vdd vss cc_tgate_ch
+xx1 ip on c2 c2b vdd vss cc_tgate_ch
+xx2 in op c2 c2b vdd vss cc_tgate_ch
+.ends
+
+* expanding   symbol:  cc_tgate_ch.sym # of pins=6
+** sym_path: /foss/designs/sky130_aj_mac_ip__ccia/xschem/cc_tgate_ch.sym
+** sch_path: /foss/designs/sky130_aj_mac_ip__ccia/xschem/cc_tgate_ch.sch
+.subckt cc_tgate_ch a b en enb vdd vss
+*.PININFO a:B b:B en:I enb:I vdd:B vss:B
+XM2 a enb b vdd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=1.5 nf=2 ad=0.2175 as=0.435 pd=2.08 ps=4.16 nrd=0.193333333333333
++ nrs=0.193333333333333 sa=0 sb=0 sd=0 mult=4 m=4
+XM1 a en b vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=1.5 nf=2 ad=0.2175 as=0.435 pd=2.08 ps=4.16 nrd=0.193333333333333
++ nrs=0.193333333333333 sa=0 sb=0 sd=0 mult=2 m=2
+.ends
+

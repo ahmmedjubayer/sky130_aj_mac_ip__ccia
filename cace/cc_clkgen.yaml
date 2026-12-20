@@ -1,0 +1,332 @@
+# CACE datasheet: cc_clkgen. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_clkgen pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_clkgen
+description: 'Clock generator: 14-stage divider, fchop/RRL/DSL muxes, NOV, level shifters.'
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  clk:
+    display: clk
+    type: signal
+    direction: input
+  fsel1:
+    display: fsel1
+    type: signal
+    direction: input
+  fsel0:
+    display: fsel0
+    type: signal
+    direction: input
+  hsel1:
+    display: hsel1
+    type: signal
+    direction: input
+  hsel0:
+    display: hsel0
+    type: signal
+    direction: input
+  chop_en:
+    display: chop_en
+    type: signal
+    direction: input
+  c1:
+    display: c1
+    type: signal
+    direction: output
+  c1b:
+    display: c1b
+    type: signal
+    direction: output
+  c2:
+    display: c2
+    type: signal
+    direction: output
+  c2b:
+    display: c2b
+    type: signal
+    direction: output
+  r1:
+    display: r1
+    type: signal
+    direction: output
+  r1b:
+    display: r1b
+    type: signal
+    direction: output
+  r2:
+    display: r2
+    type: signal
+    direction: output
+  r2b:
+    display: r2b
+    type: signal
+    direction: output
+  d1:
+    display: d1
+    type: signal
+    direction: output
+  d1b:
+    display: d1b
+    type: signal
+    direction: output
+  d2:
+    display: d2
+    type: signal
+    direction: output
+  d2b:
+    display: d2b
+    type: signal
+    direction: output
+  chop_mon:
+    display: chop_mon
+    type: signal
+    direction: output
+  vddd:
+    display: vddd
+    type: power
+    direction: inout
+  vdda:
+    display: vdda
+    type: power
+    direction: inout
+  vssd:
+    display: vssd
+    type: ground
+    direction: inout
+  vssa:
+    display: vssa
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  fclk:
+    display: f_CLK
+    description: CLK_IN frequency
+    typical: 640000.0
+    unit: Hz
+  fs:
+    display: fchop_sel
+    description: '0: /32, 1: /64, 2: /16'
+    typical: 0
+  hs:
+    display: hpf_sel
+    description: 0..3
+    typical: 3
+  ce:
+    display: chop_en
+    description: 1 = chopping
+    typical: 1
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 1.0e-13
+    unit: F
+  trc:
+    display: t_rise
+    description: Clock edge time
+    typical: 2.0e-09
+    unit: s
+  tstop:
+    display: t_stop
+    description: Transient length
+    typical: 0.0004
+    unit: s
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  clocks:
+    display: Chopper clocks
+    description: fchop per code, gaps, duty, skew, quadrature, VDDD current
+    spec:
+      fch:
+        display: fchop
+        unit: kHz
+        maximum:
+          value: any
+      gap1:
+        display: Gap c1 -> c2
+        unit: ns
+        minimum:
+          value: 15
+        typical:
+          value: 20
+        maximum:
+          value: 40
+      gap2:
+        display: Gap c2 -> c1
+        unit: ns
+        minimum:
+          value: 15
+        typical:
+          value: 20
+        maximum:
+          value: 40
+      duty_err:
+        display: Duty error
+        unit: '%'
+        minimum:
+          value: -0.03
+        maximum:
+          value: 0.03
+      skew:
+        display: c1 / c1b skew
+        unit: ns
+        maximum:
+          value: 3.75
+      qerr:
+        display: Quadrature error (fraction of T)
+        minimum:
+          value: -0.015
+        maximum:
+          value: 0.015
+      idd_d:
+        display: VDDD current
+        unit: µA
+        typical:
+          value: 5
+        maximum:
+          value: 12.75
+    tool:
+      ngspice:
+        template: clkgen_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - fch
+        - gap1
+        - gap2
+        - dmis
+        - duty_err
+        - skew
+        - qerr
+        - idd_d
+    conditions:
+      vddd:
+        enumerate:
+        - 1.71
+        - 1.8
+        - 1.89
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      fs:
+        enumerate:
+        - 0
+        - 1
+        - 2
+  fclk_max:
+    display: Fastest CLK_IN
+    description: '2.56 MHz at VDDD 1.71 V: the divider must still count'
+    spec:
+      fch:
+        display: fchop at /32
+        unit: kHz
+        minimum:
+          value: 79
+    tool:
+      ngspice:
+        template: clkgen_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - fch
+        - gap1
+        - gap2
+        - dmis
+        - duty_err
+        - skew
+        - qerr
+        - idd_d
+    conditions:
+      vddd:
+        enumerate:
+        - 1.71
+      corner:
+        enumerate:
+        - ss
+      temperature:
+        enumerate:
+        - -40
+        - 110
+      fclk:
+        enumerate:
+        - 2560000.0
+      tstop:
+        enumerate:
+        - 0.0001
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

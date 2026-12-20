@@ -1,0 +1,184 @@
+# CACE datasheet: cc_nonovl. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_nonovl pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_nonovl
+description: Non-overlap generator (1.8 V).
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  clk:
+    display: clk
+    type: signal
+    direction: input
+  p1:
+    display: p1
+    type: signal
+    direction: output
+  p1b:
+    display: p1b
+    type: signal
+    direction: output
+  p2:
+    display: p2
+    type: signal
+    direction: output
+  p2b:
+    display: p2b
+    type: signal
+    direction: output
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  fclk:
+    display: f_CLK
+    description: CLK_IN frequency
+    typical: 40000.0
+    unit: Hz
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 5.0e-14
+    unit: F
+  trc:
+    display: t_rise
+    description: Clock edge time
+    typical: 2.0e-09
+    unit: s
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  gap:
+    display: Non-overlap
+    description: Gap and phase high-time difference
+    spec:
+      gap1:
+        display: Gap 1->2
+        unit: ns
+        minimum:
+          value: 15
+        typical:
+          value: 20
+        maximum:
+          value: 40
+      gap2:
+        display: Gap 2->1
+        unit: ns
+        minimum:
+          value: 15
+        typical:
+          value: 20
+        maximum:
+          value: 40
+      dmis:
+        display: High-time difference
+        unit: ns
+        minimum:
+          value: -3.75
+        maximum:
+          value: 3.75
+      skew:
+        display: p1 / p1b skew
+        unit: ns
+        maximum:
+          value: 3.75
+    tool:
+      ngspice:
+        template: nonovl_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - gap1
+        - gap2
+        - dmis
+        - skew
+    conditions:
+      vddd:
+        enumerate:
+        - 1.71
+        - 1.8
+        - 1.89
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

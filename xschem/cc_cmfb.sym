@@ -1,0 +1,36 @@
+v {xschem version=3.4.4 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 4 -70 -50 70 -50 {}
+L 4 70 -50 70 50 {}
+L 4 70 50 -70 50 {}
+L 4 -70 50 -70 -50 {}
+L 4 -90 -40 -70 -40 {}
+B 5 -92.5 -42.5 -87.5 -37.5 {name=op dir=in}
+T {op} -66 -46 0 0 0.2 0.2 {}
+L 4 -90 -20 -70 -20 {}
+B 5 -92.5 -22.5 -87.5 -17.5 {name=on dir=in}
+T {on} -66 -26 0 0 0.2 0.2 {}
+L 4 -90 0 -70 0 {}
+B 5 -92.5 -2.5 -87.5 2.5 {name=vcm dir=in}
+T {vcm} -66 -6 0 0 0.2 0.2 {}
+L 4 -90 20 -70 20 {}
+B 5 -92.5 17.5 -87.5 22.5 {name=vb1 dir=in}
+T {vb1} -66 14 0 0 0.2 0.2 {}
+L 4 70 0 90 0 {}
+B 5 87.5 -2.5 92.5 2.5 {name=vcmfb dir=out}
+T {vcmfb} 66 -6 0 1 0.2 0.2 {}
+L 4 0 -70 0 -50 {}
+B 5 -2.5 -72.5 2.5 -67.5 {name=vdd dir=inout}
+T {vdd} 5 -46 1 0 0.2 0.2 {}
+L 4 0 50 0 70 {}
+B 5 -2.5 67.5 2.5 72.5 {name=vss dir=inout}
+T {vss} -5 46 3 0 0.2 0.2 {}
+T {cc_cmfb  (CMFB)} -70 -200 0 0 0.3 0.3 {}
+T {@name} -110 80 0 1 0.2 0.2 {}

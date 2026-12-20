@@ -1,0 +1,194 @@
+# CACE datasheet: cc_flags. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_flags pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_flags
+description: 'dsl_sat and out_clip flags: ladder, comparators, down shifters.'
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  dslp:
+    display: dslp
+    type: signal
+    direction: input
+  dsln:
+    display: dsln
+    type: signal
+    direction: input
+  voutp:
+    display: voutp
+    type: signal
+    direction: input
+  voutn:
+    display: voutn
+    type: signal
+    direction: input
+  ibias:
+    display: ibias
+    type: signal
+    direction: input
+  enb:
+    display: enb
+    type: signal
+    direction: input
+  dsl_sat:
+    display: dsl_sat
+    type: signal
+    direction: output
+  out_clip:
+    display: out_clip
+    type: signal
+    direction: output
+  vdda:
+    display: vdda
+    type: power
+    direction: inout
+  vddd:
+    display: vddd
+    type: power
+    direction: inout
+  vssa:
+    display: vssa
+    type: ground
+    direction: inout
+  vssd:
+    display: vssd
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  ib:
+    display: Ibias
+    description: Bias current into ibias
+    typical: 5.0e-07
+    unit: A
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 1.0e-12
+    unit: F
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  thresholds:
+    display: Thresholds
+    description: out_clip differential threshold, hysteresis, dsl_sat fraction of VDDA
+    spec:
+      vclip_diff:
+        display: out_clip threshold, diff
+        unit: V
+        minimum:
+          value: 1.06
+        typical:
+          value: 1.1
+        maximum:
+          value: 1.14
+      hyst:
+        display: Hysteresis
+        unit: mV
+        typical:
+          value: 20
+        maximum:
+          value: any
+      vsat_frac:
+        display: dsl_sat / VDDA
+        typical:
+          value: 0.833
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: flags_dc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vclip_up
+        - vclip_diff
+        - hyst
+        - vsat_frac
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      vddd:
+        enumerate:
+        - 1.8
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

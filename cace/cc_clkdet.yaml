@@ -1,0 +1,154 @@
+# CACE datasheet: cc_clkdet. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_clkdet pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_clkdet
+description: 'Clock detector: clk_ok.'
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  clk:
+    display: clk
+    type: signal
+    direction: input
+  clk_ok:
+    display: clk_ok
+    type: signal
+    direction: output
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  fclk:
+    display: f_CLK
+    description: CLK_IN frequency
+    typical: 640000.0
+    unit: Hz
+  ncyc:
+    display: cycles
+    description: Clock cycles measured
+    typical: 64
+  trc:
+    display: t_rise
+    description: Clock edge time
+    typical: 2.0e-09
+    unit: s
+  tstop:
+    display: t_stop
+    description: Transient length
+    typical: 0.002
+    unit: s
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  clk_ok:
+    display: clk_ok timing
+    description: Asserts after CLK_IN starts, drops after it stops
+    spec:
+      t_on:
+        display: Assert time
+        unit: µs
+        maximum:
+          value: 75
+      t_off:
+        display: Drop time
+        unit: ms
+        maximum:
+          value: 0.75
+    tool:
+      ngspice:
+        template: clkdet_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t_on
+        - t_off
+    conditions:
+      vddd:
+        enumerate:
+        - 1.71
+        - 1.8
+        - 1.89
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

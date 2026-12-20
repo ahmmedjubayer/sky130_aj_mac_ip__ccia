@@ -1,0 +1,751 @@
+# CACE datasheet: cc_ota_cc. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_ota_cc pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_ota_cc
+description: Chopped two-stage OTA with CH2 at the folding nodes, CMFB and RRL input pair.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  inp:
+    display: inp
+    type: signal
+    direction: input
+  inn:
+    display: inn
+    type: signal
+    direction: input
+  outp:
+    display: outp
+    type: signal
+    direction: output
+  outn:
+    display: outn
+    type: signal
+    direction: output
+  rp:
+    display: rp
+    type: signal
+    direction: input
+  rn:
+    display: rn
+    type: signal
+    direction: input
+  ibias:
+    display: ibias
+    type: signal
+    direction: input
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vcm:
+    display: vcm
+    type: signal
+    direction: input
+  c1:
+    display: c1
+    type: signal
+    direction: input
+  c1b:
+    display: c1b
+    type: signal
+    direction: input
+  c2:
+    display: c2
+    type: signal
+    direction: input
+  c2b:
+    display: c2b
+    type: signal
+    direction: input
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  ib:
+    display: Ibias
+    description: Bias current into ibias
+    typical: 2.5e-06
+    unit: A
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 2.0e-12
+    unit: F
+  dvcm:
+    display: dVCM
+    description: VCM step
+    typical: 0.05
+    unit: V
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  openloop:
+    display: Open-loop response
+    description: Gain, GBW, phase margin at IBIAS 0.8x..1.2x
+    spec:
+      a0:
+        display: DC gain
+        unit: dB
+        minimum:
+          value: 95
+      gbw:
+        display: GBW
+        unit: kHz
+        minimum:
+          value: 750
+        typical:
+          value: 1000
+        maximum:
+          value: 1280
+      pm:
+        display: Phase margin
+        unit: °
+        minimum:
+          value: 65
+      idd:
+        display: Supply current
+        unit: µA
+        typical:
+          value: 50
+        maximum:
+          value: 68
+      vocm:
+        display: Output CM
+        unit: V
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: ota_cc_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - a0
+        - gbw
+        - pm
+        - idd
+        - vocm
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      ib:
+        enumerate:
+        - 2.0e-06
+        - 2.5e-06
+        - 3.0e-06
+  stability_trim:
+    display: Stability at the trim codes
+    description: IBIAS x0.75 and x1.5
+    spec:
+      pm:
+        display: Phase margin
+        unit: °
+        minimum:
+          value: 65
+      gbw:
+        display: GBW
+        unit: kHz
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: ota_cc_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - a0
+        - gbw
+        - pm
+        - idd
+        - vocm
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      ib:
+        enumerate:
+        - 1.875e-06
+        - 3.75e-06
+  noise:
+    display: Input noise
+    description: White floor at 100 kHz and the unchopped 1 kHz level
+    spec:
+      vn_white:
+        display: White noise
+        unit: nV/√Hz
+        typical:
+          value: 30
+        maximum:
+          value: 44
+      vn_1k:
+        display: Noise at 1 kHz
+        unit: nV/√Hz
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: ota_cc_noise.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vn_white
+        - vn_1k
+        - fc_ratio
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      ib:
+        enumerate:
+        - 2.0e-06
+        - 2.5e-06
+  ext:
+    display: CMRR, PSRR, input CM range, slew
+    description: 'CH2 held static: AC ratios at 1 Hz, gain/GBW at VREF -+0.165 V, +-50 mV steps'
+    spec:
+      cmrr:
+        display: CMRR unchopped (nominal; Monte Carlo in ext_mc)
+        unit: dB
+        minimum:
+          value: 63
+      psrr:
+        display: PSRR VDDA unchopped
+        unit: dB
+        minimum:
+          value: 53
+      psrr_cm:
+        display: VDDA to output CM
+        unit: dB
+        maximum:
+          value: any
+      a0_icm:
+        display: Gain at VREF -+0.165 V
+        unit: dB
+        minimum:
+          value: 95
+      gbw_icm:
+        display: GBW at VREF -+0.165 V
+        unit: kHz
+        minimum:
+          value: 750
+      sr:
+        display: Slew rate
+        unit: V/µs
+        minimum:
+          value: 0.125
+    tool:
+      ngspice:
+        template: ota_cc_ext.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - a0
+        - cmrr
+        - psrr
+        - psrr_cm
+        - a0_icm
+        - gbw_icm
+        - sr
+        - vos_in
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      ib:
+        enumerate:
+        - 2.0e-06
+        - 3.0e-06
+  loop:
+    display: Loop gain and phase margin in the front-end network
+    description: Ci 10.2 pF, Cf 102 fF, CHA 0.51 pF, double injection at the outputs (Tian), CH2 static; closed-loop
+      gain, bandwidth, CMRR, PSRR
+    spec:
+      t0_dm:
+        display: Loop gain at 10 Hz
+        unit: dB
+        maximum:
+          value: any
+      fu_dm:
+        display: Loop-gain crossover
+        unit: kHz
+        maximum:
+          value: any
+      pm_dm:
+        display: Phase margin (in the loop)
+        unit: °
+        minimum:
+          value: 65
+      gm_dm:
+        display: Gain margin
+        unit: dB
+        minimum:
+          value: 12
+      acl:
+        display: Closed-loop gain
+        unit: dB
+        maximum:
+          value: any
+      f3db:
+        display: Closed-loop -3 dB bandwidth
+        unit: kHz
+        minimum:
+          value: 1.25
+      peak_db:
+        display: Closed-loop peaking
+        unit: dB
+        maximum:
+          value: 1
+      cmrr:
+        display: CMRR of the network (nominal; Monte Carlo in loop_mc)
+        unit: dB
+        minimum:
+          value: 63
+      psrr:
+        display: PSRR VDDA of the network
+        unit: dB
+        minimum:
+          value: 53
+      psrr_cm:
+        display: VDDA to output CM
+        unit: dB
+        maximum:
+          value: any
+      idd:
+        display: Supply current
+        unit: µA
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: ota_cc_loop.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t0_dm
+        - fu_dm
+        - pm_dm
+        - gm_dm
+        - acl
+        - f3db
+        - peak_db
+        - cmrr
+        - psrr
+        - psrr_cm
+        - idd
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      ib:
+        enumerate:
+        - 2.0e-06
+        - 2.5e-06
+        - 3.0e-06
+  loop_mc:
+    display: 'Loop: CMRR, PSRR, phase margin (Monte Carlo)'
+    description: tt_mm, 30 seeds
+    spec:
+      pm_dm:
+        display: Phase margin
+        unit: °
+        minimum:
+          value: 65
+      cmrr:
+        display: CMRR of the network
+        unit: dB
+        minimum:
+          value: 63
+      psrr:
+        display: PSRR VDDA of the network
+        unit: dB
+        minimum:
+          value: 53
+    tool:
+      ngspice:
+        template: ota_cc_loop.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t0_dm
+        - fu_dm
+        - pm_dm
+        - gm_dm
+        - acl
+        - f3db
+        - peak_db
+        - cmrr
+        - psrr
+        - psrr_cm
+        - idd
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
+  ug:
+    display: Unity-gain loop gain and phase margin (beta = 1, worst case)
+    description: Differential unity feedback, input CM held at VREF (as RB does), CH2 static. Double injection at
+      the outputs (Tian); closed-loop gain, bandwidth, CMRR, PSRR
+    spec:
+      t0_dm:
+        display: Loop gain at 10 Hz
+        unit: dB
+        maximum:
+          value: any
+      fu_dm:
+        display: Loop-gain crossover
+        unit: kHz
+        maximum:
+          value: any
+      pm_dm:
+        display: Phase margin at unity gain
+        unit: °
+        minimum:
+          value: 65
+      gm_dm:
+        display: Gain margin
+        unit: dB
+        minimum:
+          value: 12
+      acl:
+        display: Closed-loop gain
+        unit: dB
+        maximum:
+          value: any
+      f3db:
+        display: Closed-loop -3 dB bandwidth
+        unit: kHz
+        maximum:
+          value: any
+      peak_db:
+        display: Closed-loop peaking
+        unit: dB
+        maximum:
+          value: 1
+      cmrr:
+        display: CMRR (nominal; Monte Carlo in ug_mc)
+        unit: dB
+        minimum:
+          value: 60
+      psrr:
+        display: PSRR VDDA (nominal; Monte Carlo in ug_mc)
+        unit: dB
+        minimum:
+          value: 50
+      psrr_cm:
+        display: VDDA to output CM
+        unit: dB
+        maximum:
+          value: any
+      idd:
+        display: Supply current
+        unit: µA
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: ota_cc_ug.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t0_dm
+        - fu_dm
+        - pm_dm
+        - gm_dm
+        - acl
+        - f3db
+        - peak_db
+        - cmrr
+        - psrr
+        - psrr_cm
+        - idd
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      ib:
+        enumerate:
+        - 2.0e-06
+        - 2.5e-06
+        - 3.0e-06
+  ug_mc:
+    display: 'Unity gain: phase margin, CMRR, PSRR (Monte Carlo)'
+    description: tt_mm, 30 seeds
+    spec:
+      pm_dm:
+        display: Phase margin
+        unit: °
+        minimum:
+          value: 65
+      gm_dm:
+        display: Gain margin
+        unit: dB
+        minimum:
+          value: 10
+      cmrr:
+        display: CMRR
+        unit: dB
+        minimum:
+          value: 63
+      psrr:
+        display: PSRR VDDA
+        unit: dB
+        minimum:
+          value: 53
+    tool:
+      ngspice:
+        template: ota_cc_ug.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t0_dm
+        - fu_dm
+        - pm_dm
+        - gm_dm
+        - acl
+        - f3db
+        - peak_db
+        - cmrr
+        - psrr
+        - psrr_cm
+        - idd
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
+  ext_mc:
+    display: CMRR and PSRR (Monte Carlo)
+    description: tt_mm, 30 seeds, CH2 held static
+    spec:
+      cmrr:
+        display: CMRR unchopped
+        unit: dB
+        minimum:
+          value: 63
+      psrr:
+        display: PSRR VDDA unchopped
+        unit: dB
+        minimum:
+          value: 53
+      vos_in:
+        display: Raw input offset per seed, CH2 static (includes the post-CH2 devices)
+        unit: mV
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: ota_cc_ext.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - a0
+        - cmrr
+        - psrr
+        - psrr_cm
+        - a0_icm
+        - gbw_icm
+        - sr
+        - vos_in
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
+  cmfb:
+    display: CMFB
+    description: Output CM error and VCM step response
+    spec:
+      cm_err:
+        display: CM error
+        unit: mV
+        minimum:
+          value: -32
+        maximum:
+          value: 32
+      t_cm:
+        display: CM settling 1 %
+        unit: µs
+        maximum:
+          value: any
+      cm_ov:
+        display: CM overshoot (PM proxy)
+        unit: '%'
+        maximum:
+          value: 8
+    tool:
+      ngspice:
+        template: ota_cc_cm.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - cm_err
+        - t_cm
+        - cm_ov
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

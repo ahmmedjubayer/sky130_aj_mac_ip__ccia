@@ -1,0 +1,172 @@
+#--------------------------------------------------------------
+# CACE datasheet: cc_chopper  (input chopper CH1 of the CCIA)
+#--------------------------------------------------------------
+name: cc_chopper
+description: >
+  Input chopper CH1: four transmission gates swapping VINP/VINN at fchop
+  (10/20/40 kHz) ahead of the two 10 pF input capacitors. Clocks 0..VDDA.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+
+authorship:
+  designer: Your Name
+  company: N/A
+  creation_date: December 3, 2026
+  license: Apache 2.0
+
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+
+pins:
+  ip:  {display: ip,  description: Positive input (VINP), type: signal, direction: inout}
+  in:  {display: in,  description: Negative input (VINN), type: signal, direction: inout}
+  op:  {display: op,  description: Chopped positive output to Ci, type: signal, direction: inout}
+  on:  {display: on,  description: Chopped negative output to Ci, type: signal, direction: inout}
+  c1:  {display: c1,  description: Phase 1 clock (0..VDDA), type: digital, direction: input}
+  c1b: {display: c1b, description: Phase 1 clock complement, type: digital, direction: input}
+  c2:  {display: c2,  description: Phase 2 clock (0..VDDA), type: digital, direction: input}
+  c2b: {display: c2b, description: Phase 2 clock complement, type: digital, direction: input}
+  vdd: {display: vdd, description: VDDA 3.3 V, type: power, direction: inout, Vmin: 2.97, Vmax: 3.63}
+  vss: {display: vss, description: VSSA, type: ground, direction: inout}
+
+default_conditions:
+  vdda:        {display: VDDA, description: Analog supply, unit: V, typical: 3.3}
+  vref:        {display: VREF, description: OTA input common mode (virtual ground), unit: V, typical: 1.2}
+  vcm_frac:    {display: Vcm/VDDA, description: Input common mode as a fraction of VDDA, typical: 0.5}
+  vd:          {display: Vdiff, description: Differential input (linear range at 40 dB), unit: mV, typical: 10}
+  ci:          {display: Ci, description: Input capacitor, unit: pF, typical: 10}
+  rs:          {display: Rs, description: Source resistance per input, unit: "Ω", typical: 1000}
+  fchop:       {display: fchop, description: Chopping frequency (40 kHz is worst case), unit: kHz, typical: 40}
+  trise:       {display: t_rise, description: Clock rise and fall time, unit: ns, typical: 2}
+  tdead:       {display: t_dead, description: Non-overlap gap, unit: ns, typical: 20}
+  corner:      {display: Corner, description: Process corner, typical: tt}
+  temperature: {display: Temperature, description: Ambient temperature, unit: "°C", typical: 27}
+
+parameters:
+
+  ron:
+    display: On-resistance
+    description: Worst Ron of the four switches, input swept 0..VDDA
+    spec:
+      ron:
+        display: Ron (max over input)
+        unit: "kΩ"
+        maximum: {value: 3.8}
+    tool:
+      ngspice:
+        template: tb_chop_ron.sch
+        format: ascii
+        suffix: .data
+        variables: [ron]
+    conditions:
+      vdda: {enumerate: [2.97, 3.3, 3.63]}
+      corner: {enumerate: [tt, ss, ff, sf, fs]}
+      temperature: {enumerate: [-40, 27, 110]}
+
+  settling:
+    display: Charge transfer into Ci
+    description: 10 mV differential, Rs 1 kΩ, Ci 10 pF, fchop 40 kHz
+    spec:
+      t_settle:
+        display: Settling to 0.1 %
+        unit: ns
+        maximum: {value: 375}
+      gerr:
+        display: Charge transfer error
+        unit: "%"
+        minimum: {value: -0.04}
+        maximum: {value: 0.04}
+    tool:
+      ngspice:
+        template: tb_chop_settle.sch
+        format: ascii
+        suffix: .data
+        variables: [t_settle, gerr]
+    conditions:
+      vdda: {enumerate: [2.97, 3.3, 3.63]}
+      vcm_frac: {enumerate: [0, 0.5, 1]}
+      corner: {enumerate: [tt, ss, ff, sf, fs]}
+      temperature: {enumerate: [-40, 27, 110]}
+
+  offset:
+    display: Residual offset (nominal)
+    description: Zero input, injection and feedthrough demodulated; also the common-mode kick on Ci
+    spec:
+      vos:
+        display: Input-referred offset
+        unit: "µV"
+        minimum: {value: -1.6}
+        maximum: {value: 1.6}
+      vcm_kick:
+        display: Common-mode kick at the OTA input
+        unit: mV
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: tb_chop_offset.sch
+        format: ascii
+        suffix: .data
+        variables: [vos, vcm_kick]
+    conditions:
+      vcm_frac: {enumerate: [0, 0.5, 1]}
+      corner: {enumerate: [tt, ss, ff, sf, fs]}
+      temperature: {enumerate: [-40, 27, 110]}
+
+  offset_mc:
+    display: Residual offset (Monte Carlo mismatch)
+    description: tt_mm corner, 30 seeds, |mean| + 3 sigma
+    spec:
+      vos:
+        display: Offset per sample
+        unit: "µV"
+        minimum: {value: any}
+        maximum: {value: any}
+      vos_3sigma:
+        display: "|mean| + 3σ"
+        unit: "µV"
+        maximum: {value: 1.4}
+      vcm_kick:
+        display: Common-mode kick
+        unit: mV
+        maximum: {value: any}
+    tool:
+      ngspice:
+        template: tb_chop_offset.sch
+        collate: seed
+        format: ascii
+        suffix: .data
+        variables: [vos, vcm_kick]
+        script: cace_mc_3sigma.py
+        script_variables: [vos_3sigma]
+    conditions:
+      corner: {enumerate: [tt_mm]}
+      seed: {display: Seed, minimum: 1, maximum: 30, step: linear, stepsize: 1}
+
+  # ---- post-layout only (need gds/cc_chopper.gds, drawn in KLayout)
+  magic_area:
+    display: Area
+    spec:
+      area: {display: Area, unit: "µm²", maximum: {value: any}}
+    tool: magic_area
+
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors: {display: DRC errors, maximum: {value: 0}}
+    tool:
+      klayout_drc:
+        jobs: max
+
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors: {display: LVS errors, maximum: {value: 0}}
+    tool: klayout_lvs

@@ -1,0 +1,23 @@
+# xschemrc for sky130_aj_mac_ip__ccia
+#
+# Start xschem from this folder (cd xschem; xschem cc_ccia_top.sch) and it reads this file.
+# Every path below is computed from this file's own location, so the project can sit in any
+# directory and keep any name: nothing here names the project folder.
+#
+# 1. PDK. IIC-OSIC-TOOLS sets PDK_ROOT=/foss/pdks and PDK=sky130A; other machines export their own.
+if {![info exists env(PDK_ROOT)]} { set env(PDK_ROOT) /foss/pdks }
+if {![info exists env(PDK)]} { set env(PDK) sky130A }
+
+# CACE runs xschem with top_is_subckt=1; the PDK xschemrc would reset it, so keep the caller's value.
+if {[info exists top_is_subckt]} { set rc_keep_tis $top_is_subckt }
+source $env(PDK_ROOT)/$env(PDK)/libs.tech/xschem/xschemrc
+if {[info exists rc_keep_tis]} { set top_is_subckt $rc_keep_tis }
+
+# 2. This library. CCIA_XSCHEM = the folder that holds this file (the cc_*.sch / .sym cells).
+#    Symbols are placed as cc_<cell>.sym and stacks as stk/stk_<dev>_<N>.sym, so one entry covers both.
+set CCIA_XSCHEM [file dirname [file normalize [info script]]]
+append XSCHEM_LIBRARY_PATH :$CCIA_XSCHEM
+
+# 3. Netlists and simulation output go to xschem/simulations (never committed).
+set netlist_dir $CCIA_XSCHEM/simulations
+file mkdir $netlist_dir

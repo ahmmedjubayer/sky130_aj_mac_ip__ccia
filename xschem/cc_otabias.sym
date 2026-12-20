@@ -1,0 +1,33 @@
+v {xschem version=3.4.4 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+V {}
+S {}
+E {}
+L 4 -70 -40 70 -40 {}
+L 4 70 -40 70 40 {}
+L 4 70 40 -70 40 {}
+L 4 -70 40 -70 -40 {}
+L 4 -90 0 -70 0 {}
+B 5 -92.5 -2.5 -87.5 2.5 {name=ibias dir=in}
+T {ibias} -66 -6 0 0 0.2 0.2 {}
+L 4 70 -20 90 -20 {}
+B 5 87.5 -22.5 92.5 -17.5 {name=vb1 dir=out}
+T {vb1} 66 -26 0 1 0.2 0.2 {}
+L 4 70 0 90 0 {}
+B 5 87.5 -2.5 92.5 2.5 {name=vb2 dir=out}
+T {vb2} 66 -6 0 1 0.2 0.2 {}
+L 4 70 20 90 20 {}
+B 5 87.5 17.5 92.5 22.5 {name=vb3 dir=out}
+T {vb3} 66 14 0 1 0.2 0.2 {}
+L 4 0 -60 0 -40 {}
+B 5 -2.5 -62.5 2.5 -57.5 {name=vdd dir=inout}
+T {vdd} 5 -36 1 0 0.2 0.2 {}
+L 4 0 40 0 60 {}
+B 5 -2.5 57.5 2.5 62.5 {name=vss dir=inout}
+T {vss} -5 36 3 0 0.2 0.2 {}
+T {cc_otabias  (OTA bias)} -70 -190 0 0 0.3 0.3 {}
+T {@name} -110 70 0 1 0.2 0.2 {}

@@ -1,0 +1,475 @@
+# CACE datasheet: cc_buf. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_buf pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_buf
+description: Class-AB output buffer, 100 kohm || 30 pF board load.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  in:
+    display: in
+    type: signal
+    direction: input
+  en:
+    display: en
+    type: signal
+    direction: input
+  enb:
+    display: enb
+    type: signal
+    direction: input
+  out:
+    display: out
+    type: signal
+    direction: output
+  ibias:
+    display: ibias
+    type: signal
+    direction: input
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  ib:
+    display: Ibias
+    description: Bias current into ibias
+    typical: 2.5e-06
+    unit: A
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 3.0e-11
+    unit: F
+  rl:
+    display: RL
+    description: Load resistance
+    typical: 100000.0
+    unit: Ω
+  en:
+    display: en
+    description: 1 = enabled
+    typical: 1
+  vforce:
+    display: Vforce
+    description: Forced pad voltage
+    typical: 1.65
+    unit: V
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  step:
+    display: Large-signal step
+    description: '1 V step: slew, settling, overshoot, offset'
+    spec:
+      sr:
+        display: Slew rate
+        unit: V/µs
+        minimum:
+          value: 0.125
+      t_set:
+        display: Settling to 1 mV
+        unit: µs
+        maximum:
+          value: any
+      ov:
+        display: Overshoot
+        unit: '%'
+        maximum:
+          value: 8
+      vos:
+        display: Offset
+        unit: mV
+        maximum:
+          value: any
+      idd:
+        display: Supply current
+        unit: µA
+        typical:
+          value: 47
+        maximum:
+          value: 63.75
+    tool:
+      ngspice:
+        template: buf_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - sr
+        - t_set
+        - ov
+        - vos
+        - idd
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  stability:
+    display: Bandwidth and stability
+    description: Follower AC, 5 pF and 30 pF
+    spec:
+      f3db:
+        display: -3 dB bandwidth
+        unit: kHz
+        minimum:
+          value: 125
+      peak_db:
+        display: Peaking (PM proxy)
+        unit: dB
+        maximum:
+          value: 1.0
+      gerr:
+        display: Gain error
+        unit: '%'
+        minimum:
+          value: -0.08
+        maximum:
+          value: 0.08
+    tool:
+      ngspice:
+        template: buf_ac.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - f3db
+        - peak_db
+        - gerr
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      cl:
+        enumerate:
+        - 5.0e-12
+        - 3.0e-11
+  loop:
+    display: Loop gain and phase margin of the follower
+    description: Unity follower into RL || CL; T = H/(1 - H) is exact because the feedback is the output wire itself
+    spec:
+      t0:
+        display: Loop gain at 10 Hz
+        unit: dB
+        maximum:
+          value: any
+      fu:
+        display: Loop-gain crossover
+        unit: kHz
+        maximum:
+          value: any
+      pm:
+        display: Phase margin
+        unit: °
+        minimum:
+          value: 65
+      gmarg:
+        display: Gain margin
+        unit: dB
+        minimum:
+          value: 12
+      f3db:
+        display: -3 dB bandwidth
+        unit: kHz
+        minimum:
+          value: 125
+      peak_db:
+        display: Peaking
+        unit: dB
+        maximum:
+          value: 1
+      gerr:
+        display: Gain error at 10 Hz
+        unit: '%'
+        minimum:
+          value: -0.08
+        maximum:
+          value: 0.08
+      psrr:
+        display: PSRR VDDA
+        unit: dB
+        maximum:
+          value: any
+      idq:
+        display: Quiescent current
+        unit: µA
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: buf_loop.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t0
+        - fu
+        - pm
+        - gmarg
+        - f3db
+        - peak_db
+        - gerr
+        - psrr
+        - idq
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      cl:
+        enumerate:
+        - 5.0e-12
+        - 3.0e-11
+  loop_mc:
+    display: 'Loop: phase margin, gain error, PSRR (Monte Carlo)'
+    description: tt_mm, 30 seeds, 30 pF
+    spec:
+      pm:
+        display: Phase margin
+        unit: °
+        minimum:
+          value: 65
+      gerr:
+        display: Gain error
+        unit: '%'
+        minimum:
+          value: -0.08
+        maximum:
+          value: 0.08
+      psrr:
+        display: PSRR VDDA
+        unit: dB
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: buf_loop.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - t0
+        - fu
+        - pm
+        - gmarg
+        - f3db
+        - peak_db
+        - gerr
+        - psrr
+        - idq
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
+  linearity:
+    display: Output range, gain error, PSRR, THD
+    description: Follower into 100 kohm || 30 pF
+    spec:
+      idq:
+        display: Quiescent current
+        unit: µA
+        typical:
+          value: 47
+        maximum:
+          value: 63.75
+      gerr:
+        display: Gain error
+        unit: '%'
+        minimum:
+          value: -0.08
+        maximum:
+          value: 0.08
+      psrr:
+        display: PSRR VDDA
+        unit: dB
+        maximum:
+          value: any
+      out_lo:
+        display: Output range below VCM
+        unit: V
+        minimum:
+          value: 0.605
+      out_hi:
+        display: Output range above VCM
+        unit: V
+        minimum:
+          value: 0.605
+      thd:
+        display: THD at 1 Vpp
+        unit: '%'
+        maximum:
+          value: 0.04
+    tool:
+      ngspice:
+        template: buf_ext.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - idq
+        - gerr
+        - psrr
+        - out_lo
+        - out_hi
+        - thd
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  leakage:
+    display: Pad leakage, buf_en = 0
+    description: Forced pad, 110 C
+    spec:
+      ileak:
+        display: Leakage
+        unit: nA
+        maximum:
+          value: 8
+      idd:
+        display: Supply current off
+        unit: µA
+        maximum:
+          value: 0.085
+    tool:
+      ngspice:
+        template: buf_off.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - ileak
+        - idd
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ff
+      temperature:
+        enumerate:
+        - 110
+      en:
+        enumerate:
+        - 0
+      vforce:
+        enumerate:
+        - 0.3
+        - 1.65
+        - 3.0
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

@@ -1,0 +1,175 @@
+# CACE datasheet: cc_vcm. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_vcm pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_vcm
+description: VCM = VDDA/2 generator.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  enb:
+    display: enb
+    type: signal
+    direction: input
+  vcm:
+    display: vcm
+    type: signal
+    direction: output
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 1.0e-11
+    unit: F
+  enb:
+    display: enb
+    description: 1 = power down
+    typical: 0
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  accuracy:
+    display: VCM accuracy
+    description: ''
+    spec:
+      vcm_err:
+        display: VCM - VDDA/2
+        unit: mV
+        minimum:
+          value: -8
+        maximum:
+          value: 8
+      idd:
+        display: Supply current
+        unit: µA
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: vcm_op.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vcm_err
+        - idd
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+        - 3.3
+        - 3.63
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+  power_down:
+    display: Power down
+    description: enb = 1
+    spec:
+      idd:
+        display: Supply current
+        unit: µA
+        maximum:
+          value: 0.085
+    tool:
+      ngspice:
+        template: vcm_op.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vcm_err
+        - idd
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ff
+      temperature:
+        enumerate:
+        - 27
+        - 110
+      enb:
+        enumerate:
+        - 1
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs

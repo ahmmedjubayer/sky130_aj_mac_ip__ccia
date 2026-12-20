@@ -1,0 +1,29 @@
+v {xschem version=3.4.5 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@spiceprefix@name @pinlist @body @symname W=@W nf=@nf mult=@mult"
+lvs_format="@spiceprefix@name @pinlist @body @symname W=@W nf=@nf mult=@mult"
+template="name=M1 W=2 nf=2 mult=1 body=VDD spiceprefix=X"
+extra="body"}
+V {}
+S {}
+E {}
+L 4 20 -30 20 -17.5 {}
+L 4 20 17.5 20 30 {}
+L 4 7.5 17.5 20 17.5 {}
+L 4 12.5 -17.5 20 -17.5 {}
+L 4 -20 0 -12.5 0 {}
+L 4 7.5 -22.5 7.5 22.5 {}
+L 4 7.5 -10 12.5 -10 {}
+B 5 17.5 27.5 22.5 32.5 {name=D dir=inout}
+B 5 -22.5 -2.5 -17.5 2.5 {name=G dir=in}
+B 5 17.5 -32.5 22.5 -27.5 {name=S dir=inout}
+A 4 -7.5 0 5 180 360 {}
+P 4 4 12.5 -20 7.5 -17.5 12.5 -15 12.5 -20 {fill=true}
+P 4 5 -2.5 15 -2.5 -15 2.5 -15 2.5 15 -2.5 15 {}
+L 4 7.5 10 12.5 10 {}
+T {@name} 5 -30 0 1 0.2 0.2 {}
+T {@mult x @W / 8x0.5} 31.25 13.75 0 0 0.2 0.2 { layer=13}
+T {nf=@nf} 31.25 1.25 0 0 0.2 0.2 { layer=13}
+T {stk_p5_8} 30 -17.5 2 1 0.2 0.2 {}
+T {@body} 12.5 -3.75 2 1 0.2 0.2 { layer=1}

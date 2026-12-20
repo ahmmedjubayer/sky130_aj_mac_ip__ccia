@@ -1,0 +1,24 @@
+v {xschem version=3.4.5 file_version=1.2}
+G {}
+K {type=subcircuit
+format="@spiceprefix@name @pinlist @symname CW=@W CL=@L CM=@MF RL=@RL"
+lvs_format="@spiceprefix@name @pinlist @symname CW=@W CL=@L CM=@MF RL=@RL"
+template="name=CC1 W=7 L=7 MF=1 RL=5.5 CW=7 CL=7 CM=1 spiceprefix=X"
+}
+V {}
+S {}
+E {}
+L 4 0 2.5 0 30 {}
+L 4 0 -30 0 -5 {}
+L 4 -10 -5 10 -5 {}
+B 5 -2.5 -32.5 2.5 -27.5 {name=c0 dir=inout}
+B 5 -2.5 27.5 2.5 32.5 {name=c1 dir=inout}
+A 4 -0 23.75 21.25 61.92751306414704 56.14497387170592 {}
+L 4 -6 14 6 17 {}
+L 4 6 17 -6 20 {}
+T {c0} 5 -27.5 0 0 0.15 0.15 {layer=7}
+T {c1 (Rz)} 5 18.75 0 0 0.15 0.15 {layer=7}
+T {MF=@MF Rz L=@RL} 17.5 18.75 0 0 0.2 0.2 {layer=13}
+T {@name} 15 -28.75 0 0 0.2 0.2 {}
+T {@W / @L} 15 6.25 0 0 0.2 0.2 {layer=13}
+T {cc_ccz} 15 -11.25 0 0 0.2 0.2 {}

@@ -1,0 +1,346 @@
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/cc_buf.sch
+**.subckt cc_buf in en enb ibias out vdd vss
+*.ipin in
+*.ipin en
+*.ipin enb
+*.ipin ibias
+*.opin out
+*.iopin vdd
+*.iopin vss
+XM3 net1 vb1 vdd vdd stk_p5_4d W=2 nf=2 mult=4
+XM5 net2 vb2 net1 vdd stk_p5_2d W=2 nf=2 mult=2
+XM9 net2 vb3 net3 vss stk_n5_2d W=2 nf=2 mult=2
+XM7 net3 net2 vss vss stk_n5_4d W=2 nf=2 mult=1
+XM4 net4 vb1 vdd vdd stk_p5_4d W=2 nf=2 mult=4
+XM6 p vb2 net4 vdd stk_p5_2d W=2 nf=2 mult=2
+XMA n vabp p vdd stk_p5_2 W=2 nf=2 mult=2
+XMB p vabn n vss stk_n5_2 W=2 nf=2 mult=1
+XM10 n vb3 net5 vss stk_n5_2d W=2 nf=2 mult=2
+XM8 net5 net2 vss vss stk_n5_4d W=2 nf=2 mult=1
+XM2 net4 in net6 vss stk_n5_4d W=2 nf=2 mult=16
+XM1 net1 out net6 vss stk_n5_4d W=2 nf=2 mult=16
+XMT net6 ibias vss vss stk_n5_8dr W=2 nf=2 mult=2 nu=2
+XMP out p vdd vdd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2 nf=2 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=12 m=12
+XMN out n vss vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2 nf=2 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=6 m=6
+XCC1 p out sky130_fd_pr__cap_mim_m3_1 W=7 L=7 MF=20 m=20
+XCC2 n out sky130_fd_pr__cap_mim_m3_1 W=7 L=7 MF=20 m=20
+XM11 net7 net7 vdd vdd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2 nf=2 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=4 m=4
+XM12 vabp vabp net7 vdd stk_p5_2 W=2 nf=2 mult=4
+XMIB1 vabp ibias vss vss stk_n5_8dr W=2 nf=2 mult=2 nu=2
+XMIB2 vabn vb1 vdd vdd stk_p5_4d W=2 nf=2 mult=4
+XM13 vabn vabn net8 vss stk_n5_2 W=2 nf=2 mult=2
+XM14 net8 net8 vss vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2 nf=2 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=2 m=2
+XMPE p en vdd vdd sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W=2 nf=2 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=2 m=2
+XMNE n enb vss vss sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W=2 nf=2 ad=expr('int((@nf + 1)/2) * @W / @nf * 0.29')
++ as=expr('int((@nf + 2)/2) * @W / @nf * 0.29') pd=expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)') ps=expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')
++ nrd=expr('0.29 / @W ') nrs=expr('0.29 / @W ') sa=0 sb=0 sd=0 mult=1 m=1
+xbias ibias vb1 vb2 vb3 vdd vss cc_otabias
+**.ends
+
+* expanding   symbol:  stk/stk_p5_4d.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_4d.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_4d.sch
+.subckt stk_p5_4d D G S body  W=2 nf=2 mult=1
+*.iopin S
+*.iopin D
+*.ipin G
+XM4 net1 G S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM3 net2 G net1 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net3 G net2 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM1 D G net3 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XDL4 net4 S S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL3 net5 S net4 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL2 net6 S net5 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL1 S S net6 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR4 net7 S S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR3 net8 S net7 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR2 net9 S net8 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR1 S S net9 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+
+* expanding   symbol:  stk/stk_p5_2d.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_2d.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_2d.sch
+.subckt stk_p5_2d D G S body  W=2 nf=2 mult=1
+*.iopin S
+*.iopin D
+*.ipin G
+XM2 net1 G S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM1 D G net1 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XDL3 net2 S S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL4 S S net2 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR3 net3 S S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR4 S S net3 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+
+* expanding   symbol:  stk/stk_n5_2d.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_2d.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_2d.sch
+.subckt stk_n5_2d D G S body  W=2 nf=2 mult=1
+*.iopin D
+*.iopin S
+*.ipin G
+XM1 D G net1 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net1 G S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XDL3 S S net2 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL4 net2 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR3 S S net3 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR4 net3 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+
+* expanding   symbol:  stk/stk_n5_4d.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_4d.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_4d.sch
+.subckt stk_n5_4d D G S body  W=2 nf=2 mult=1
+*.iopin D
+*.iopin S
+*.ipin G
+XM1 D G net1 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net1 G net2 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM3 net2 G net3 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM4 net3 G S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XDL1 S S net4 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL2 net4 S net5 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL3 net5 S net6 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL4 net6 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR1 S S net7 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR2 net7 S net8 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR3 net8 S net9 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR4 net9 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+
+* expanding   symbol:  stk/stk_p5_2.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_2.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_2.sch
+.subckt stk_p5_2 D G S body  W=2 nf=2 mult=1
+*.iopin S
+*.iopin D
+*.ipin G
+XM2 net1 G S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM1 D G net1 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+.ends
+
+
+* expanding   symbol:  stk/stk_n5_2.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_2.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_2.sch
+.subckt stk_n5_2 D G S body  W=2 nf=2 mult=1
+*.iopin D
+*.iopin S
+*.ipin G
+XM1 D G net1 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net1 G S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XDL5 S S net2 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL6 net2 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR5 S S net3 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR6 net3 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+
+* expanding   symbol:  stk/stk_n5_8dr.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_8dr.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_8dr.sch
+.subckt stk_n5_8dr D G S body  W=2 nf=2 mult=1 nu=1
+*.iopin D
+*.iopin S
+*.ipin G
+XM1 D G net1 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net1 G net2 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM3 net2 G net3 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM4 net3 G net4 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM5 net4 G net5 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM6 net5 G net6 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM7 net6 G net7 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM8 net7 G net8 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XDL9 S S net9 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL10 net9 S net10 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL11 net10 S net11 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL12 net11 S net12 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL13 net12 S net13 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL14 net13 S net14 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL15 net14 S net15 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDL16 net15 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR9 S S net16 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR10 net16 S net17 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR11 net17 S net18 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR12 net18 S net19 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR13 net19 S net20 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR14 net20 S net21 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR15 net21 S net22 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XDR16 net22 S S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={2*W/nf} nf=2 ad={W/nf*0.29} as={2*W/nf*0.29}
++ pd={2*(W/nf+0.29)} ps={4*(W/nf+0.29)} nrd={0.145*nf/W} nrs={0.145*nf/W} sa=0 sb=0 sd=0 mult=1 m=1
+XRS S net8 body sky130_fd_pr__res_xhigh_po_0p35 L={26.25/nu} mult=1 m=1
+.ends
+
+
+* expanding   symbol:  cc_otabias.sym # of pins=6
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/cc_otabias.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/cc_otabias.sch
+.subckt cc_otabias ibias vb1 vb2 vb3 vdd vss
+*.ipin ibias
+*.opin vb1
+*.opin vb2
+*.opin vb3
+*.iopin vdd
+*.iopin vss
+XMB1 ibias ibias vss vss stk_n5_8dr W=2 nf=2 mult=2 nu=2
+XMB3 vb1 vb1 vdd vdd stk_p5_4 W=2 nf=2 mult=2
+XMB2 vb1 ibias vss vss stk_n5_8dr W=2 nf=2 mult=2 nu=2
+XMB5 vb2 vb2 vdd vdd stk_p5_8 W=2 nf=2 mult=1
+XMB4 vb2 ibias vss vss stk_n5_8dr W=2 nf=2 mult=2 nu=2
+XMB6 vb3 vb1 vdd vdd stk_p5_4 W=2 nf=2 mult=3
+XMB7 vb3 vb3 vss vss stk_n5_8 W=0.84 nf=2 mult=1
+.ends
+
+
+* expanding   symbol:  stk/stk_p5_4.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_4.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_4.sch
+.subckt stk_p5_4 D G S body  W=2 nf=2 mult=1
+*.iopin S
+*.iopin D
+*.ipin G
+XM4 net1 G S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM3 net2 G net1 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net3 G net2 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM1 D G net3 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+.ends
+
+
+* expanding   symbol:  stk/stk_p5_8.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_8.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_p5_8.sch
+.subckt stk_p5_8 D G S body  W=2 nf=2 mult=1
+*.iopin S
+*.iopin D
+*.ipin G
+XM8 net1 G S body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM7 net2 G net1 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM6 net3 G net2 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM5 net4 G net3 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM4 net5 G net4 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM3 net6 G net5 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net7 G net6 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM1 D G net7 body sky130_fd_pr__pfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+.ends
+
+
+* expanding   symbol:  stk/stk_n5_8.sym # of pins=3
+** sym_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_8.sym
+** sch_path: /home/claude/work/sky130_aj_mac_ip__ccia/xschem/stk/stk_n5_8.sch
+.subckt stk_n5_8 D G S body  W=2 nf=2 mult=1
+*.iopin D
+*.iopin S
+*.ipin G
+XM1 D G net1 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM2 net1 G net2 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM3 net2 G net3 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM4 net3 G net4 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM5 net4 G net5 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM6 net5 G net6 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM7 net6 G net7 body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+XM8 net7 G S body sky130_fd_pr__nfet_g5v0d10v5 L=0.5 W={W} nf={nf} ad={W*0.145} as={(nf/2+1)*W/nf*0.29}
++ pd={nf*(W/nf+0.29)} ps={(nf+2)*(W/nf+0.29)} nrd={0.29/W} nrs={0.29/W} sa=0 sb=0 sd=0 mult={mult} m={mult}
+.ends
+
+.end

@@ -1,0 +1,3 @@
+# xschemrc for the testbenches: start xschem from xschem/tb and the project xschemrc one level up
+# does all the work (PDK, the cell library, the simulations folder).
+source [file join [file dirname [file dirname [file normalize [info script]]]] xschemrc]

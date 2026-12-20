@@ -1,0 +1,290 @@
+# CACE datasheet: cc_dsl. Limits are the pre-layout design targets (spec margins)
+# Run: cace/run_cace.sh cc_dsl pre | pre-p <param> | pex | post | post-p <param> | all
+name: cc_dsl
+description: DC-servo SC integrator, Cs/CI = 54 fF / 10 pF.
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  inp:
+    display: inp
+    type: signal
+    direction: input
+  inn:
+    display: inn
+    type: signal
+    direction: input
+  outp:
+    display: outp
+    type: signal
+    direction: output
+  outn:
+    display: outn
+    type: signal
+    direction: output
+  ibias:
+    display: ibias
+    type: signal
+    direction: input
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vcm:
+    display: vcm
+    type: signal
+    direction: input
+  p1:
+    display: p1
+    type: signal
+    direction: input
+  p1b:
+    display: p1b
+    type: signal
+    direction: input
+  p2:
+    display: p2
+    type: signal
+    direction: input
+  p2b:
+    display: p2b
+    type: signal
+    direction: input
+  rst:
+    display: rst
+    type: signal
+    direction: input
+  rstb:
+    display: rstb
+    type: signal
+    direction: input
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  ib:
+    display: Ibias
+    description: Bias current into ibias
+    typical: 5.0e-07
+    unit: A
+  cl:
+    display: CL
+    description: Load capacitance
+    typical: 1.0e-12
+    unit: F
+  vd:
+    display: Vd
+    description: Differential input
+    typical: 0.1
+    unit: V
+  fd:
+    display: f_D
+    description: DSL clock
+    typical: 2500
+    unit: Hz
+  tdead:
+    display: t_dead
+    description: Non-overlap gap of the ideal clocks
+    typical: 2.0e-08
+    unit: s
+  trise:
+    display: t_rise
+    description: Clock edge time
+    typical: 2.0e-09
+    unit: s
+  rst:
+    display: rst
+    description: 1 = reset
+    typical: 0
+  ncyc:
+    display: cycles
+    description: Clock cycles measured
+    typical: 10
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  step:
+    display: Integrator step
+    description: Output change per f_D period = (Cs/CI) vd
+    spec:
+      dv_cyc:
+        display: Step per period
+        unit: mV
+        maximum:
+          value: any
+      k_err:
+        display: Cs/CI error
+        unit: '%'
+        minimum:
+          value: -2.5
+        maximum:
+          value: 2.5
+      idd:
+        display: Supply current
+        unit: µA
+        typical:
+          value: 8
+        maximum:
+          value: 11.05
+    tool:
+      ngspice:
+        template: dsl_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - dv_cyc
+        - k_err
+        - v2
+        - vo_rng
+        - idd
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      fd:
+        enumerate:
+        - 2500
+  reset:
+    display: Reset
+    description: rst = 1 holds the output at zero
+    spec:
+      v2:
+        display: Output
+        unit: mV
+        minimum:
+          value: -0.8
+        maximum:
+          value: 0.8
+    tool:
+      ngspice:
+        template: dsl_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - dv_cyc
+        - k_err
+        - v2
+        - vo_rng
+        - idd
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      rst:
+        enumerate:
+        - 1
+  range:
+    display: Output range
+    description: 'vd = 1 V for 250 periods: the output must reach 1 V differential'
+    spec:
+      vo_rng:
+        display: Linear range reached
+        unit: V
+        minimum:
+          value: 1.1
+    tool:
+      ngspice:
+        template: dsl_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - dv_cyc
+        - k_err
+        - v2
+        - vo_rng
+        - idd
+    conditions:
+      vdda:
+        enumerate:
+        - 2.97
+      corner:
+        enumerate:
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 110
+      vd:
+        enumerate:
+        - 1.0
+      ncyc:
+        enumerate:
+        - 250
+  magic_area:
+    display: Area
+    spec:
+      area:
+        display: Area
+        unit: µm²
+        maximum:
+          value: any
+    tool: magic_area
+  klayout_drc:
+    display: KLayout DRC
+    spec:
+      drc_errors:
+        display: DRC errors
+        maximum:
+          value: 0
+    tool:
+      klayout_drc:
+        jobs: max
+  klayout_lvs:
+    display: KLayout LVS
+    spec:
+      lvs_errors:
+        display: LVS errors
+        maximum:
+          value: 0
+    tool: klayout_lvs
