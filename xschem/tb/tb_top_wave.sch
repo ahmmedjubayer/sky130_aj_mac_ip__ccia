@@ -159,6 +159,98 @@ unitx=1
 logx=0
 logy=0
 }
+B 2 1050 -5390 2850 -4970 {flags=graph
+y1=-0.2
+y2=2.0
+ypos1=0
+ypos2=2
+divy=5
+subdivy=1
+unity=1
+x1=0
+x2=0.002
+divx=5
+subdivx=1
+xlabmag=1.0
+ylabmag=1.0
+node="clk_in_v
+clk_ok_v
+chop_mon_v"
+color="4 7 10"
+dataset=-1
+unitx=1
+logx=0
+logy=0
+}
+B 2 1070 -4860 2870 -4440 {flags=graph
+y1=-0.2
+y2=2.0
+ypos1=0
+ypos2=2
+divy=5
+subdivy=1
+unity=1
+x1=0
+x2=0.002
+divx=5
+subdivx=1
+xlabmag=1.0
+ylabmag=1.0
+node="clk_in_v
+clk_ok_v
+chop_mon_v"
+color="4 7 10"
+dataset=-1
+unitx=1
+logx=0
+logy=0
+}
+B 2 1070 -4320 2870 -3900 {flags=graph
+y1=-0.2
+y2=2.0
+ypos1=0
+ypos2=2
+divy=5
+subdivy=1
+unity=1
+x1=0
+x2=0.002
+divx=5
+subdivx=1
+xlabmag=1.0
+ylabmag=1.0
+node="clk_in_v
+clk_ok_v
+chop_mon_v"
+color="4 7 10"
+dataset=-1
+unitx=1
+logx=0
+logy=0
+}
+B 2 1090 -3780 2890 -3360 {flags=graph
+y1=-0.2
+y2=2.0
+ypos1=0
+ypos2=2
+divy=5
+subdivy=1
+unity=1
+x1=0
+x2=0.002
+divx=5
+subdivx=1
+xlabmag=1.0
+ylabmag=1.0
+node="clk_in_v
+clk_ok_v
+chop_mon_v"
+color="4 7 10"
+dataset=-1
+unitx=1
+logx=0
+logy=0
+}
 T {tb_top_wave: waveforms of the whole CCIA in xschem graphs (run, then Ctrl-click the launcher). cc_ccia_top, gain per PGA code, offset, ripple, supply currents, fchop and clk_ok} 3500 -6000 0 0 0.45 0.45 {}
 T {All proposal pins driven as on the board: CLK_IN 640 kHz (1.8 V), IBIAS 5 uA, VREF 1.2 V, controls at 1.8 V. ANA0/ANA1 see 100 kohm || 30
 pF. de = 0 (DC-coupled) so a DC input reaches the output.} 3500 -5940 0 0 0.3 0.3 {}
@@ -386,9 +478,9 @@ C {devices/vsource.sym} 6316 -4780 0 0 {name=VREF value="\{vref\}" savecurrent=f
 C {devices/lab_pin.sym} 6316 -4850 0 0 {name=lr43 sig_type=std_logic lab=vref}
 C {devices/vsource.sym} 6536 -4780 0 0 {name=VCLK value="PULSE(0 \{vl\} 0 \{trc\} \{trc\} \{1/(2*fclk)-trc\} \{1/fclk\})" savecurrent=false}
 C {devices/lab_pin.sym} 6536 -4850 0 0 {name=lr44 sig_type=std_logic lab=clk_in}
-C {devices/vsource.sym} 6756 -4780 0 0 {name=VIP value="\{vicm+vdx/2\}" savecurrent=false}
+C {devices/vsource.sym} 6756 -4780 0 0 {name=VIP value="SIN(\{vicm+vdx/2\} \{p_vsig/2\} \{p_fsig\} \{p_tsig\})" savecurrent=false}
 C {devices/lab_pin.sym} 6756 -4850 0 0 {name=lr45 sig_type=std_logic lab=vinp}
-C {devices/vsource.sym} 6976 -4780 0 0 {name=VIN value="\{vicm-vdx/2\}" savecurrent=false}
+C {devices/vsource.sym} 6976 -4780 0 0 {name=VIN value="SIN(\{vicm-vdx/2\} \{-p_vsig/2\} \{p_fsig\} \{p_tsig\})" savecurrent=false}
 C {devices/lab_pin.sym} 6976 -4850 0 0 {name=lr46 sig_type=std_logic lab=vinn}
 C {devices/gnd.sym} 5410 -4640 0 0 {name=lgb134 lab=GND}
 C {devices/vsource.sym} 5410 -4400 0 0 {name=VA3 value="\{vh/2\}" savecurrent=false}
@@ -459,8 +551,9 @@ C {devices/code_shown.sym} 5480 -2740 0 0 {name=SETUP only_toplevel=false value=
 .param p_vdda=3.3 p_vddd=1.8 p_vref=1.2 p_ib=5e-06
 .param p_fclk=640000 p_g=0 p_fs=0 p_hs=3
 .param p_tr=0 p_ce=1 p_rr=1 p_de=0
-.param p_dr=0 p_vd=0.01 p_vicm=1.65 p_tstop=0.002
+.param p_dr=0 p_vd=0.01 p_vicm=1.65 p_tstop=0.0002
 .param p_trc=2e-09 p_fwhite=20000 p_tstep=0.0001 p_trst=5e-05
+.param p_vsig=5m p_fsig=2k p_tsig=0.2m
 .csparam p_vdda=\{p_vdda\}
 .csparam p_vddd=\{p_vddd\}
 .csparam p_vref=\{p_vref\}
@@ -494,7 +587,7 @@ C {devices/code_shown.sym} 5480 -2740 0 0 {name=SETUP only_toplevel=false value=
 C {devices/code_shown.sym} 6600 -2790 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=2
 * keep memory low: save only what the graphs and the measurements use
-save v(clk_in) v(clk_ok) v(chop_mon) v(xdut.c1) v(xdut.c2) v(vinp) v(vinn) v(xdut.ccp) v(xdut.ccn) v(voutp_c) v(voutn_c) v(ana0) v(ana1) v(vocm_c) v(xdut.rp) v(xdut.rn) i(vdda) i(vddd)
+save v(clk_in) v(clk_ok) v(chop_mon) v(xdut.c1) v(xdut.c2) v(vinp) v(vinn) v(xdut.ccp) v(xdut.ccn) v(voutp_c) v(voutn_c) v(ana0) v(ana1) v(vocm_c) v(xdut.rp) v(xdut.rn) i(vdda) i(vddd) v(xdut.ga) v(xdut.gb) v(xdut.dslp) v(xdut.dsln) v(xdut.dsl_sat) v(xdut.out_clip) v(xdut.r1) v(xdut.r2) v(xdut.d1) v(xdut.d2)
 let vth = p_vddd/2
 set vth = $&vth
 let gnom = (1 + (p_g eq 1) + 4*(p_g eq 2) + 9*(p_g eq 3))
@@ -520,6 +613,14 @@ let vpad_d = v(ana0)-v(ana1)
 let vpad_cm = (v(ana0)+v(ana1))/2
 let vocm = v(vocm_c)
 let vrrl_d = v(xdut.rp)-v(xdut.rn)
+let vga_d = v(xdut.ga)-v(xdut.gb)
+let vdsl_d = v(xdut.dslp)-v(xdut.dsln)
+let dsl_sat = v(xdut.dsl_sat)
+let out_clip = v(xdut.out_clip)
+let r1 = v(xdut.r1)
+let r2 = v(xdut.r2)
+let d1 = v(xdut.d1)
+let d2 = v(xdut.d2)
 let idda_t = -i(vdda) - p_ib - vpad_cm*2/100k
 let iddd_t = -i(vddd)
 * the same measurements as tb_top_tran
