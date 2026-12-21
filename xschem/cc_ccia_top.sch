@@ -5,7 +5,7 @@ V {}
 S {}
 F {}
 E {}
-T {cc_ccia_top: chopper-stabilized CCIA IP block, SKY130 (CCIA_1 slide 1, proposal pin list)} 22400 -17060 0 0 0.45 0.45 {}
+T {cc_ccia_top: chopper-stabilized CCIA IP block, SKY130} 22400 -17060 0 0 0.45 0.45 {}
 T {VCM node = output port VOCM_C} 23550 -14170 0 0 0.25 0.25 {}
 T {VDDA / VSSA: 5 V-rated devices  |  VDDD / VSSD: 1.8 V devices  |  level shifters at every crossing} 22460 -13610 0 0 0.35 0.35 {}
 N 23540 -16390 23600 -16390 {lab=ccn}
