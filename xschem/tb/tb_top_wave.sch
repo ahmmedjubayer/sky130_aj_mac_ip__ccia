@@ -587,7 +587,7 @@ C {devices/code_shown.sym} 5480 -2740 0 0 {name=SETUP only_toplevel=false value=
 C {devices/code_shown.sym} 6600 -2790 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=2
 * keep memory low: save only what the graphs and the measurements use
-save v(clk_in) v(clk_ok) v(chop_mon) v(xdut.c1) v(xdut.c2) v(vinp) v(vinn) v(xdut.ccp) v(xdut.ccn) v(voutp_c) v(voutn_c) v(ana0) v(ana1) v(vocm_c) v(xdut.rp) v(xdut.rn) i(vdda) i(vddd) v(xdut.ga) v(xdut.gb) v(xdut.dslp) v(xdut.dsln) v(xdut.dsl_sat) v(xdut.out_clip) v(xdut.r1) v(xdut.r2) v(xdut.d1) v(xdut.d2)
+save v(clk_in) v(clk_ok) v(chop_mon) v(xdut.c1) v(xdut.c2) v(vinp) v(vinn) v(xdut.ccp) v(xdut.ccn) v(voutp_c) v(voutn_c) v(ana0) v(ana1) v(vocm_c) v(xdut.rp) v(xdut.rn) i(vdda) i(vddd) v(xdut.ga) v(xdut.gb) v(xdut.dslp) v(xdut.dsln) v(dsl_sat) v(out_clip) v(xdut.r1) v(xdut.r2) v(xdut.d1) v(xdut.d2)
 let vth = p_vddd/2
 set vth = $&vth
 let gnom = (1 + (p_g eq 1) + 4*(p_g eq 2) + 9*(p_g eq 3))
@@ -615,8 +615,8 @@ let vocm = v(vocm_c)
 let vrrl_d = v(xdut.rp)-v(xdut.rn)
 let vga_d = v(xdut.ga)-v(xdut.gb)
 let vdsl_d = v(xdut.dslp)-v(xdut.dsln)
-let dsl_sat = v(xdut.dsl_sat)
-let out_clip = v(xdut.out_clip)
+let dsl_sat = v(dsl_sat)
+let out_clip = v(out_clip)
 let r1 = v(xdut.r1)
 let r2 = v(xdut.r2)
 let d1 = v(xdut.d1)
