@@ -192,7 +192,8 @@ C {devices/code_shown.sym} -1500 1440.0 0 0 {name=SETUP only_toplevel=false valu
 .param vdx=\{vd/gnom\} tstep=CACE\{tstep\} trst=CACE\{trst\}
 * no .ic: real power-up from 0 V (supplies ramp, uic). The 1-device pseudo-resistors on ga/gb (cc_pseudo1)
 * pull the OTA inputs back into range within microseconds after the start-up kick
-.option seed=CACE\{seed=1\}"}
+.option seed=CACE\{seed=1\}
+.option trtol=1"}
 C {devices/code_shown.sym} -1500 1820.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save v(ana0) v(ana1)

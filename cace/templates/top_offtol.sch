@@ -199,6 +199,7 @@ C {devices/code_shown.sym} -1500 1440.0 0 0 {name=SETUP only_toplevel=false valu
 * (same nodes the RRL corrects). ios = 0 for every other test
 Iosf xdut.xfe.xota.f1 xdut.xfe.xota.f2 \{ios\}
 .option seed=CACE\{seed=1\}
+.option trtol=1
 * DC servo started at its settled value: ideal switches hold the integrator inputs (net3/net7) at VCM and its outputs (net4/net8) at VCM +- 10 voff until thold, then open (the sources ramp with the supplies)
 .param thold=200u
 Vhold hold 0 PWL(0 1 \{thold\} 1 \{thold+1u\} 0)

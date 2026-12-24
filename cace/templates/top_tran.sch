@@ -195,7 +195,8 @@ C {devices/code_shown.sym} -1500 1440.0 0 0 {name=SETUP only_toplevel=false valu
 * (the nodes the RRL corrects); 0 for every other test
 .param ios=CACE\{ios=0\}
 Iosf xdut.xfe.xota.f1 xdut.xfe.xota.f2 \{ios\}
-.option seed=CACE\{seed=1\}"}
+.option seed=CACE\{seed=1\}
+.option trtol=1"}
 C {devices/code_shown.sym} -1500 1820.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 let vth = CACE\{vddd\}/2

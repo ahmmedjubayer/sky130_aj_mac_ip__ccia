@@ -195,7 +195,8 @@ C {devices/code_shown.sym} -1500 1440.0 0 0 {name=SETUP only_toplevel=false valu
 * forced OTA offset for the ripple test: a DC current between the input-pair drains f1/f2
 * (same nodes the RRL corrects). ios = 0 for every other test
 Iosf xdut.xfe.xota.f1 xdut.xfe.xota.f2 \{ios\}
-.option seed=CACE\{seed=1\}"}
+.option seed=CACE\{seed=1\}
+.option trtol=1"}
 C {devices/code_shown.sym} -1500 1880.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save i(vip) i(vin)
