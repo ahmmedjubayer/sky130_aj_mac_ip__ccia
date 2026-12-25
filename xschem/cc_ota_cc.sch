@@ -5,15 +5,15 @@ V {}
 S {}
 F {}
 E {}
-T {cc_ota_cc: chopped two-stage OTA, CH2 at the folding nodes, RRL input pair} 5710 -5490 0 0 0.45 0.45 {}
+T {cc_ota_cc: chopped two-stage OTA, CH2 at the folding nodes, RRL input pair} 5800 -5460 0 0 0.45 0.45 {}
 T {X} 5660 -4840 0 0 0.35 0.35 {}
 T {Y} 6640 -4840 0 0 0.35 0.35 {}
 T {RRL input: to F1, F2} 7120 -4790 0 0 0.25 0.25 {}
-T {xch2b: chopper on the PMOS loads ML1/ML2 (same c1/c2 as xch2). The load current mismatch is not chopped by xch2} 7280 -5610 0 0 0.3 0.3 {}
-T {(it enters after the folding node) and set ~0.9 mV sigma input offset; swapping the loads each phase moves it to fchop.} 7280 -5580 0 0 0.3 0.3 {}
-T {MC1/MC2 W 8 mult 128 and MLC1/MLC2 W 8 mult 64 (were W 2, mult 2): their Vt mismatch shifts the CH2-side node voltages, which CH2 turns into a DC error through gds} 7280 -5540 0 0 0.3 0.3 {}
-T {of the devices on the other side of CH2/CH2b. M1/M2 L = 2 um (mult 50) and ML1/ML2 L = 4 um (mult 6) lower that gds. Offset sigma: 850 uV originally, about 4 uV now (gate area about 1.7k um2 per side, see report).} 7280 -5510 0 0 0.3 0.3 {}
-T {CC1/CC2 zero resistor RL 9.5 (was 5.5): the larger MC adds a pole at the folding node; the left-half-plane zero brings the phase margin back to 68 deg worst case.} 7280 -5480 0 0 0.3 0.3 {}
+T {xch2b: chopper on the PMOS loads ML1/ML2 (same c1/c2 as xch2). The load current mismatch is not chopped by xch2} 7370 -5000 0 0 0.3 0.3 {}
+T {(it enters after the folding node) and set ~0.9 mV sigma input offset; swapping the loads each phase moves it to fchop.} 7370 -4970 0 0 0.3 0.3 {}
+T {MC1/MC2 W 8 mult 128 and MLC1/MLC2 W 8 mult 64 (were W 2, mult 2): their Vt mismatch shifts the CH2-side node voltages, which CH2 turns into a DC error through gds} 7370 -4930 0 0 0.3 0.3 {}
+T {of the devices on the other side of CH2/CH2b. M1/M2 L = 2 um (mult 50) and ML1/ML2 L = 4 um (mult 6) lower that gds. Offset sigma: 850 uV originally, about 4 uV now (gate area about 1.7k um2 per side, see report).} 7370 -4900 0 0 0.3 0.3 {}
+T {CC1/CC2 zero resistor RL 9.5 (was 5.5): the larger MC adds a pole at the folding node; the left-half-plane zero brings the phase margin back to 68 deg worst case.} 7370 -4870 0 0 0.3 0.3 {}
 N 5840 -5370 5840 -5250 {lab=vdd}
 N 5840 -4990 5840 -4700 {lab=#net1}
 N 5840 -3990 5840 -3770 {lab=vss}
@@ -70,9 +70,9 @@ N 7120 -5110 7120 -5000 {lab=#net6}
 N 7240 -5110 7240 -5000 {lab=#net6}
 N 7120 -4940 7120 -4850 {lab=f1}
 N 7240 -4940 7240 -4850 {lab=f2}
-N 5910 -3470 5970 -3470 {lab=vb2}
-N 6370 -3490 6430 -3490 {lab=outn}
-N 6370 -3450 6430 -3450 {lab=vb1}
+N 7620 -4550 7680 -4550 {lab=vb2}
+N 8080 -4570 8140 -4570 {lab=outn}
+N 8080 -4530 8140 -4530 {lab=vb1}
 N 5320 -5370 7200 -5370 {lab=vdd}
 N 5320 -3770 6920 -3770 {lab=vss}
 C {devices/ipin.sym} 5090 -5260 0 0 {name=p1 lab=inp}
@@ -198,21 +198,21 @@ C {devices/lab_pin.sym} 7080 -4970 0 0 {name=l41 sig_type=std_logic lab=rp}
 C {devices/lab_pin.sym} 7280 -4970 0 1 {name=l42 sig_type=std_logic lab=rn}
 C {devices/lab_pin.sym} 7120 -4850 3 0 {name=l43 sig_type=std_logic lab=f1}
 C {devices/lab_pin.sym} 7240 -4850 3 0 {name=l44 sig_type=std_logic lab=f2}
-C {cc_otabias.sym} 5820 -3470 0 0 {name=xbias}
-C {devices/lab_pin.sym} 5730 -3470 0 0 {name=l45 sig_type=std_logic lab=ibias}
-C {devices/lab_pin.sym} 5910 -3490 0 1 {name=l46 sig_type=std_logic lab=vb1}
-C {devices/lab_pin.sym} 5970 -3470 0 1 {name=l47 sig_type=std_logic lab=vb2}
-C {devices/lab_pin.sym} 5910 -3450 0 1 {name=l48 sig_type=std_logic lab=vb3}
-C {devices/lab_pin.sym} 5820 -3530 1 0 {name=l49 sig_type=std_logic lab=vdd}
-C {devices/lab_pin.sym} 5820 -3410 3 0 {name=l50 sig_type=std_logic lab=vss}
-C {cc_cmfb.sym} 6520 -3470 0 0 {name=xcmfb}
-C {devices/lab_pin.sym} 6430 -3510 0 0 {name=l51 sig_type=std_logic lab=outp}
-C {devices/lab_pin.sym} 6370 -3490 0 0 {name=l52 sig_type=std_logic lab=outn}
-C {devices/lab_pin.sym} 6430 -3470 0 0 {name=l53 sig_type=std_logic lab=vcm}
-C {devices/lab_pin.sym} 6370 -3450 0 0 {name=l54 sig_type=std_logic lab=vb1}
-C {devices/lab_pin.sym} 6610 -3470 0 1 {name=l55 sig_type=std_logic lab=vcmfb}
-C {devices/lab_pin.sym} 6520 -3540 1 0 {name=l56 sig_type=std_logic lab=vdd}
-C {devices/lab_pin.sym} 6520 -3400 3 0 {name=l57 sig_type=std_logic lab=vss}
+C {cc_otabias.sym} 7530 -4550 0 0 {name=xbias}
+C {devices/lab_pin.sym} 7440 -4550 0 0 {name=l45 sig_type=std_logic lab=ibias}
+C {devices/lab_pin.sym} 7620 -4570 0 1 {name=l46 sig_type=std_logic lab=vb1}
+C {devices/lab_pin.sym} 7680 -4550 0 1 {name=l47 sig_type=std_logic lab=vb2}
+C {devices/lab_pin.sym} 7620 -4530 0 1 {name=l48 sig_type=std_logic lab=vb3}
+C {devices/lab_pin.sym} 7530 -4610 1 0 {name=l49 sig_type=std_logic lab=vdd}
+C {devices/lab_pin.sym} 7530 -4490 3 0 {name=l50 sig_type=std_logic lab=vss}
+C {cc_cmfb.sym} 8230 -4550 0 0 {name=xcmfb}
+C {devices/lab_pin.sym} 8140 -4590 0 0 {name=l51 sig_type=std_logic lab=outp}
+C {devices/lab_pin.sym} 8080 -4570 0 0 {name=l52 sig_type=std_logic lab=outn}
+C {devices/lab_pin.sym} 8140 -4550 0 0 {name=l53 sig_type=std_logic lab=vcm}
+C {devices/lab_pin.sym} 8080 -4530 0 0 {name=l54 sig_type=std_logic lab=vb1}
+C {devices/lab_pin.sym} 8320 -4550 0 1 {name=l55 sig_type=std_logic lab=vcmfb}
+C {devices/lab_pin.sym} 8230 -4620 1 0 {name=l56 sig_type=std_logic lab=vdd}
+C {devices/lab_pin.sym} 8230 -4480 3 0 {name=l57 sig_type=std_logic lab=vss}
 C {stk/stk_p5_8d.sym} 6520 -5220 0 1 {name=ML2
 W=2
 nf=2
@@ -267,14 +267,14 @@ C {devices/lab_pin.sym} 5840 -5190 3 0 {name=l90 sig_type=std_logic lab=la1}
 C {devices/lab_pin.sym} 5840 -5050 1 0 {name=l91 sig_type=std_logic lab=lb1}
 C {devices/lab_pin.sym} 6500 -5190 3 0 {name=l92 sig_type=std_logic lab=la2}
 C {devices/lab_pin.sym} 6500 -5050 1 0 {name=l93 sig_type=std_logic lab=lb2}
-C {cc_chopper.sym} 7530 -5230 0 0 {name=xch2b}
-C {devices/lab_pin.sym} 7430 -5270 0 0 {name=l94 sig_type=std_logic lab=la1}
-C {devices/lab_pin.sym} 7430 -5190 0 0 {name=l95 sig_type=std_logic lab=la2}
-C {devices/lab_pin.sym} 7630 -5270 0 1 {name=l96 sig_type=std_logic lab=lb1}
-C {devices/lab_pin.sym} 7630 -5190 0 1 {name=l97 sig_type=std_logic lab=lb2}
-C {devices/lab_pin.sym} 7490 -5130 3 0 {name=l98 sig_type=std_logic lab=c1}
-C {devices/lab_pin.sym} 7510 -5130 3 0 {name=l99 sig_type=std_logic lab=c1b}
-C {devices/lab_pin.sym} 7550 -5130 3 0 {name=l100 sig_type=std_logic lab=c2}
-C {devices/lab_pin.sym} 7570 -5130 3 0 {name=l101 sig_type=std_logic lab=c2b}
-C {devices/lab_pin.sym} 7510 -5330 1 0 {name=l102 sig_type=std_logic lab=vdd}
-C {devices/lab_pin.sym} 7550 -5330 1 0 {name=l103 sig_type=std_logic lab=vss}
+C {cc_chopper.sym} 7520 -5220 0 0 {name=xch2b}
+C {devices/lab_pin.sym} 7420 -5260 0 0 {name=l94 sig_type=std_logic lab=la1}
+C {devices/lab_pin.sym} 7420 -5180 0 0 {name=l95 sig_type=std_logic lab=la2}
+C {devices/lab_pin.sym} 7620 -5260 0 1 {name=l96 sig_type=std_logic lab=lb1}
+C {devices/lab_pin.sym} 7620 -5180 0 1 {name=l97 sig_type=std_logic lab=lb2}
+C {devices/lab_pin.sym} 7480 -5120 3 0 {name=l98 sig_type=std_logic lab=c1}
+C {devices/lab_pin.sym} 7500 -5120 3 0 {name=l99 sig_type=std_logic lab=c1b}
+C {devices/lab_pin.sym} 7540 -5120 3 0 {name=l100 sig_type=std_logic lab=c2}
+C {devices/lab_pin.sym} 7560 -5120 3 0 {name=l101 sig_type=std_logic lab=c2b}
+C {devices/lab_pin.sym} 7500 -5320 1 0 {name=l102 sig_type=std_logic lab=vdd}
+C {devices/lab_pin.sym} 7540 -5320 1 0 {name=l103 sig_type=std_logic lab=vss}

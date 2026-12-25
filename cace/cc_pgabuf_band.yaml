@@ -1,0 +1,183 @@
+name: cc_pgabuf
+description: 'PGA + both output buffers: Monte Carlo offset, referred to the PGA input
+  (the PGA term of the two-term input offset).'
+commit: N/A
+PDK: sky130A
+cace_format: 5.2
+authorship:
+  designer: Designer
+  company: N/A
+  creation_date: December 4, 2026
+  license: Apache 2.0
+paths:
+  root: ..
+  schematic: xschem
+  layout: gds
+  netlist: netlist
+  templates: cace/templates
+  scripts: cace/scripts
+  runs: runs
+  documentation: docs
+pins:
+  ip:
+    display: ip
+    type: signal
+    direction: input
+  in:
+    display: in
+    type: signal
+    direction: input
+  vcm:
+    display: vcm
+    type: signal
+    direction: input
+  ibp:
+    display: ibp
+    type: signal
+    direction: input
+  ib1:
+    display: ib1
+    type: signal
+    direction: input
+  ib2:
+    display: ib2
+    type: signal
+    direction: input
+  en:
+    display: en
+    type: signal
+    direction: input
+  enb:
+    display: enb
+    type: signal
+    direction: input
+  e0:
+    display: e0
+    type: signal
+    direction: input
+  e1:
+    display: e1
+    type: signal
+    direction: input
+  e2:
+    display: e2
+    type: signal
+    direction: input
+  e3:
+    display: e3
+    type: signal
+    direction: input
+  e0b:
+    display: e0b
+    type: signal
+    direction: input
+  e1b:
+    display: e1b
+    type: signal
+    direction: input
+  e2b:
+    display: e2b
+    type: signal
+    direction: input
+  e3b:
+    display: e3b
+    type: signal
+    direction: input
+  outp:
+    display: outp
+    type: signal
+    direction: output
+  outn:
+    display: outn
+    type: signal
+    direction: output
+  vdd:
+    display: vdd
+    type: power
+    direction: inout
+  vss:
+    display: vss
+    type: ground
+    direction: inout
+default_conditions:
+  vdda:
+    display: VDDA
+    description: Analog supply
+    typical: 3.3
+    unit: V
+  vddd:
+    display: VDDD
+    description: Clock and control supply
+    typical: 1.8
+    unit: V
+  vref:
+    display: VREF
+    description: OTA input common mode
+    typical: 1.2
+    unit: V
+  corner:
+    display: Corner
+    description: Process corner
+    typical: tt_mm
+  temperature:
+    display: Temperature
+    description: Ambient temperature
+    typical: 27
+    unit: °C
+  ib:
+    display: Ibias
+    description: Bias current into ibias
+    typical: 2.5e-06
+    unit: A
+  code:
+    display: code
+    description: PGA gain code 0..3 (x1 x2 x5 x10)
+    typical: 0
+  nmc:
+    display: nmc
+    description: ''
+    typical: 30
+  seed:
+    display: Seed
+    description: Monte Carlo seed
+    typical: 1
+parameters:
+  noise_band:
+    display: Back-end noise referred to the CCIA input
+    description: 'Unchopped PGA + both buffers, .noise from the PGA input (differential)
+      to the pads into 100 kohm || 30 pF, divided by the front-end gain (100). The
+      limits leave room for the chopped front end (19.2 nV/rtHz white): sqrt(70^2
+      - 19.2^2) nV/rtHz and sqrt(0.25^2 - 0.06^2) uV. pga_lf = PGA alone; buf_share
+      = buffers'' part of the noise power at 10 Hz'
+    spec:
+      rti_band:
+        maximum:
+          value: any
+      pga_band:
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: pgabuf_noise_band.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - rti_band
+        - pga_band
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      code:
+        enumerate:
+        - 0
+        - 3

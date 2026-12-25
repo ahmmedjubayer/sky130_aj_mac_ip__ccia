@@ -1,171 +1,240 @@
-v {xschem version=3.4.4 file_version=1.2}
+v {xschem version=3.4.8RC file_version=1.3}
 G {}
 K {}
 V {}
 S {}
+F {}
 E {}
-C {cc_ota_cc.sym} 0 0 0 0 {name=xdut}
-N -120 -140 -120 -270 {}
-N -120 -270 -90 -270 {}
-C {devices/lab_pin.sym} -90 -270 0 1 {name=lr1 sig_type=std_logic lab=rp}
-N -100 -140 -100 -240 {}
-N -100 -240 -70 -240 {}
-C {devices/lab_pin.sym} -70 -240 0 1 {name=lr2 sig_type=std_logic lab=rn}
-N -80 -140 -80 -210 {}
-N -80 -210 -50 -210 {}
-C {devices/lab_pin.sym} -50 -210 0 1 {name=lr3 sig_type=std_logic lab=ibias}
-N -60 -140 -60 -180 {}
-N -60 -180 -30 -180 {}
-C {devices/lab_pin.sym} -30 -180 0 1 {name=lr4 sig_type=std_logic lab=vdda}
-N -140 140 -140 330 {}
-N -140 330 -110 330 {}
-C {devices/lab_pin.sym} -110 330 0 1 {name=lr5 sig_type=std_logic lab=vcm}
-N -120 140 -120 300 {}
-N -120 300 -90 300 {}
-C {devices/lab_pin.sym} -90 300 0 1 {name=lr6 sig_type=std_logic lab=c1}
-N -100 140 -100 270 {}
-N -100 270 -70 270 {}
-C {devices/lab_pin.sym} -70 270 0 1 {name=lr7 sig_type=std_logic lab=c1b}
-N -80 140 -80 240 {}
-N -80 240 -50 240 {}
-C {devices/lab_pin.sym} -50 240 0 1 {name=lr8 sig_type=std_logic lab=c2}
-N -60 140 -60 210 {}
-N -60 210 -30 210 {}
-C {devices/lab_pin.sym} -30 210 0 1 {name=lr9 sig_type=std_logic lab=c2b}
-N -40 140 -40 180 {}
-N -40 180 -10 180 {}
-C {devices/lab_pin.sym} -10 180 0 1 {name=lr10 sig_type=std_logic lab=vssa}
-N 200 -20 400 -20 {}
-N 400 -20 500 -20 {}
-N 500 -20 760 -20 {}
-C {devices/capa.sym} 400 -90 2 1 {name=CLP value="\{cload\}" m=1}
-N 400 -20 400 -60 {}
-N 400 -120 400 -150 {}
-C {devices/lab_pin.sym} 400 -150 0 0 {name=lr11 sig_type=std_logic lab=GND}
-C {devices/res.sym} 500 -90 2 1 {name=RLP value="\{rload\}" m=1}
-N 500 -20 500 -60 {}
-N 500 -120 500 -150 {}
-C {devices/lab_pin.sym} 500 -150 0 0 {name=lr12 sig_type=std_logic lab=vcm}
-C {devices/vsource.sym} 760 -90 0 0 {name=VBP value="dc 0 ac \{uv\}" savecurrent=true}
-N 760 -20 760 -60 {}
-C {devices/isource.sym} 760 -190 0 0 {name=IIP value="dc 0 ac \{ui\}"}
-N 760 -120 760 -160 {}
-C {devices/lab_pin.sym} 760 -120 0 0 {name=lr13 sig_type=std_logic lab=fbp}
-N 760 -220 760 -250 {}
-C {devices/lab_pin.sym} 760 -250 0 0 {name=lr14 sig_type=std_logic lab=vssa}
-C {devices/lab_pin.sym} 290 -20 0 1 {name=lo_outp sig_type=std_logic lab=outp}
-N 200 20 400 20 {}
-N 400 20 500 20 {}
-N 500 20 760 20 {}
-C {devices/capa.sym} 400 90 0 0 {name=CLN value="\{cload\}" m=1}
-N 400 20 400 60 {}
-N 400 120 400 150 {}
-C {devices/gnd.sym} 400 150 0 0 {name=lg56 lab=GND}
-C {devices/res.sym} 500 90 0 0 {name=RLN value="\{rload\}" m=1}
-N 500 20 500 60 {}
-N 500 120 500 150 {}
-C {devices/lab_pin.sym} 500 150 0 0 {name=lr15 sig_type=std_logic lab=vcm}
-C {devices/vsource.sym} 760 90 2 1 {name=VBN value="dc 0 ac \{uv\} \{phn\}" savecurrent=true}
-N 760 20 760 60 {}
-C {devices/isource.sym} 760 190 2 1 {name=IIN value="dc 0 ac \{ui\} \{phn\}"}
-N 760 120 760 160 {}
-C {devices/lab_pin.sym} 760 120 0 0 {name=lr16 sig_type=std_logic lab=fbn}
-N 760 220 760 250 {}
-C {devices/lab_pin.sym} 760 250 0 0 {name=lr17 sig_type=std_logic lab=vssa}
-C {devices/lab_pin.sym} 290 20 0 1 {name=lo_outn sig_type=std_logic lab=outn}
-N -200 -20 -340 -20 {}
-C {devices/vcvs.sym} -340 -90 2 1 {name=EFP value="1"}
-N -340 -20 -340 -60 {}
-N -380 -70 -420 -70 {}
-C {devices/lab_pin.sym} -420 -70 0 0 {name=lr18 sig_type=std_logic lab=dfb}
-N -380 -110 -420 -110 {}
-C {devices/lab_pin.sym} -420 -110 0 0 {name=lr19 sig_type=std_logic lab=vssa}
-C {devices/vsource.sym} -340 -190 2 1 {name=VSP value="dc \{vicm\} ac \{asg\}" savecurrent=true}
-N -340 -120 -340 -160 {}
-C {devices/lab_pin.sym} -340 -120 0 0 {name=lr20 sig_type=std_logic lab=xp}
-C {devices/lab_pin.sym} -240 -20 0 0 {name=li_inp sig_type=std_logic lab=ga}
-N -200 20 -340 20 {}
-C {devices/vcvs.sym} -340 90 0 0 {name=EFN value="-1"}
-N -340 20 -340 60 {}
-N -380 70 -420 70 {}
-C {devices/lab_pin.sym} -420 70 0 0 {name=lr21 sig_type=std_logic lab=dfb}
-N -380 110 -420 110 {}
-C {devices/lab_pin.sym} -420 110 0 0 {name=lr22 sig_type=std_logic lab=vssa}
-C {devices/vsource.sym} -340 190 0 0 {name=VSN value="dc \{vicm\} ac \{asg\} \{phs\}" savecurrent=true}
-N -340 120 -340 160 {}
-C {devices/lab_pin.sym} -340 120 0 0 {name=lr23 sig_type=std_logic lab=xn}
-C {devices/lab_pin.sym} -240 20 0 0 {name=li_inn sig_type=std_logic lab=gb}
-N -340 -220 -340 -250 {}
-C {devices/lab_pin.sym} -340 -250 0 0 {name=lr24 sig_type=std_logic lab=GND}
-N -340 220 -340 250 {}
-C {devices/gnd.sym} -340 250 0 0 {name=lg94 lab=GND}
-C {devices/vcvs.sym} 1140 0 0 0 {name=EFD value="0.5"}
-N 1140 -30 1140 -60 {}
-C {devices/lab_pin.sym} 1140 -60 0 0 {name=lr25 sig_type=std_logic lab=dfb}
-N 1140 30 1140 60 {}
-C {devices/lab_pin.sym} 1140 60 0 0 {name=lr26 sig_type=std_logic lab=vssa}
-N 1100 -20 1060 -20 {}
-C {devices/lab_pin.sym} 1060 -20 0 0 {name=lr27 sig_type=std_logic lab=fbn}
-N 1100 20 1060 20 {}
-C {devices/lab_pin.sym} 1060 20 0 0 {name=lr28 sig_type=std_logic lab=fbp}
-C {devices/vsource.sym} 1480 0 0 0 {name=VDDA value="dc \{vh\} ac \{asup\}" savecurrent=true}
-N 1480 -30 1480 -70 {}
-C {devices/lab_pin.sym} 1480 -70 0 0 {name=lr29 sig_type=std_logic lab=vdda}
-N 1480 30 1480 100 {}
-C {devices/vsource.sym} 1620 0 0 0 {name=VSSA value="0" savecurrent=true}
-N 1620 -30 1620 -70 {}
-C {devices/lab_pin.sym} 1620 -70 0 0 {name=lr30 sig_type=std_logic lab=vssa}
-N 1620 30 1620 100 {}
-C {devices/vsource.sym} 1760 0 0 0 {name=VCM value="\{vcm\}" savecurrent=true}
-N 1760 -30 1760 -70 {}
-C {devices/lab_pin.sym} 1760 -70 0 0 {name=lr31 sig_type=std_logic lab=vcm}
-N 1760 30 1760 100 {}
-C {devices/vsource.sym} 1900 0 0 0 {name=VRP value="\{vcm\}" savecurrent=true}
-N 1900 -30 1900 -70 {}
-C {devices/lab_pin.sym} 1900 -70 0 0 {name=lr32 sig_type=std_logic lab=rp}
-N 1900 30 1900 100 {}
-C {devices/vsource.sym} 2040 0 0 0 {name=VRN value="\{vcm\}" savecurrent=true}
-N 2040 -30 2040 -70 {}
-C {devices/lab_pin.sym} 2040 -70 0 0 {name=lr33 sig_type=std_logic lab=rn}
-N 2040 30 2040 100 {}
-C {devices/vsource.sym} 2180 0 0 0 {name=VC1 value="\{vh\}" savecurrent=true}
-N 2180 -30 2180 -70 {}
-C {devices/lab_pin.sym} 2180 -70 0 0 {name=lr34 sig_type=std_logic lab=c1}
-N 2180 30 2180 100 {}
-C {devices/vsource.sym} 2320 0 0 0 {name=VC1B value="0" savecurrent=true}
-N 2320 -30 2320 -70 {}
-C {devices/lab_pin.sym} 2320 -70 0 0 {name=lr35 sig_type=std_logic lab=c1b}
-N 2320 30 2320 100 {}
-C {devices/vsource.sym} 2460 0 0 0 {name=VC2 value="0" savecurrent=true}
-N 2460 -30 2460 -70 {}
-C {devices/lab_pin.sym} 2460 -70 0 0 {name=lr36 sig_type=std_logic lab=c2}
-N 2460 30 2460 100 {}
-C {devices/vsource.sym} 2600 0 0 0 {name=VC2B value="\{vh\}" savecurrent=true}
-N 2600 -30 2600 -70 {}
-C {devices/lab_pin.sym} 2600 -70 0 0 {name=lr37 sig_type=std_logic lab=c2b}
-N 2600 30 2600 100 {}
-C {devices/isource.sym} 2740 0 0 0 {name=IB value="\{ib\}"}
-N 2740 -30 2740 -70 {}
-C {devices/lab_pin.sym} 2740 -70 0 0 {name=lr38 sig_type=std_logic lab=vdda}
-N 2740 30 2740 70 {}
-C {devices/lab_pin.sym} 2740 70 0 0 {name=lr39 sig_type=std_logic lab=ibias}
-N 1480 100 1620 100 {}
-N 1620 100 1760 100 {}
-N 1760 100 1900 100 {}
-N 1900 100 2040 100 {}
-N 2040 100 2180 100 {}
-N 2180 100 2320 100 {}
-N 2320 100 2460 100 {}
-N 2460 100 2600 100 {}
-N 1480 100 1480 130 {}
-C {devices/gnd.sym} 1480 130 0 0 {name=lgbus lab=GND}
-T {tb_ota_cc_ug_gpm: cc_ota_cc in unity gain: loop gain, phase and gain margin, bandwidth, power} -700 -760 0 0 0.45 0.45 {}
+B 2 5120 -3200 6920 -2820 {flags=graph
+y1=-110
+y2=120
+ypos1=0
+ypos2=2
+divy=5
+subdivy=1
+unity=1
+x1=0
+x2=9
+divx=5
+subdivx=8
+xlabmag=1.0
+ylabmag=1.0
+node="tdb"
+color="4"
+dataset=-1
+unitx=1
+logx=1
+logy=0
+}
+B 2 5120 -2670 6920 -2290 {flags=graph
+y1=-720
+y2=-42
+ypos1=0
+ypos2=2
+divy=5
+subdivy=1
+unity=1
+x1=0
+x2=9
+divx=5
+subdivx=8
+xlabmag=1.0
+ylabmag=1.0
+node="tph"
+color="4"
+dataset=-1
+unitx=1
+logx=1
+logy=0
+}
+B 2 5120 -2140 6920 -1760 {flags=graph
+y1=-260
+y2=-1e-05
+ypos1=0
+ypos2=2
+divy=5
+subdivy=1
+unity=1
+x1=0
+x2=9
+divx=5
+subdivx=8
+xlabmag=1.0
+ylabmag=1.0
+node="hcl
+hcm
+hps"
+color="4 7 10"
+dataset=-1
+unitx=1
+logx=1
+logy=0
+}
+T {tb_ota_cc_ug_gpm: cc_ota_cc in unity gain: loop gain, phase and gain margin, bandwidth, power} 3650 -4480 0 0 0.45 0.45 {}
 T {Unity gain: EFD/EFP/EFN feed back only the differential output (ga - gb = outn - outp); VSP/VSN set the input CM (VREF) and carry the
 signal. CH2 static. Loop broken at the outputs by double injection (VBP/VBN in series, IIP/IIN into the feedback side, the ngspice form of
-the stb probe). Load per output: 1 Mohm to VCM || 2 pF (PGA input resistor; DSL, RRL, wiring).} -700 -700 0 0 0.3 0.3 {}
-C {sky130_fd_pr/corner.sym} -640 630 0 0 {name=CORNER only_toplevel=true corner=tt}
-C {devices/code_shown.sym} -700 830 0 0 {name=SETUP only_toplevel=false value=".temp 27
-.param p_vdda=3.3 p_vddd=1.8 p_vref=1.2 p_ib=2.5e-06
+the stb probe). Load per output: 1 Mohm to VCM || 2 pF (PGA input resistor; DSL, RRL, wiring).} 3650 -4420 0 0 0.3 0.3 {}
+T {Loop gain |T| (dB): phase margin is read where it crosses 0 dB} 5120 -3250 0 0 0.4 0.4 {}
+T {Loop phase (deg): phase margin = 180 + this at the 0 dB crossing} 5120 -2720 0 0 0.4 0.4 {}
+T {Closed loop (dB): differential in (0 dB), CM in, VDDA in} 5120 -2190 0 0 0.4 0.4 {}
+N 3870 -4170 3870 -4040 {lab=rp}
+N 3870 -4170 3900 -4170 {lab=rp}
+N 3890 -4140 3890 -4040 {lab=rn}
+N 3890 -4140 3920 -4140 {lab=rn}
+N 3910 -4110 3910 -4040 {lab=ibias}
+N 3910 -4110 3940 -4110 {lab=ibias}
+N 3930 -4080 3930 -4040 {lab=vdda}
+N 3930 -4080 3960 -4080 {lab=vdda}
+N 3850 -3760 3850 -3570 {lab=vcm}
+N 3850 -3570 3880 -3570 {lab=vcm}
+N 3870 -3760 3870 -3600 {lab=c1}
+N 3870 -3600 3900 -3600 {lab=c1}
+N 3890 -3760 3890 -3630 {lab=c1b}
+N 3890 -3630 3920 -3630 {lab=c1b}
+N 3910 -3760 3910 -3660 {lab=c2}
+N 3910 -3660 3940 -3660 {lab=c2}
+N 3930 -3760 3930 -3690 {lab=c2b}
+N 3930 -3690 3960 -3690 {lab=c2b}
+N 3950 -3760 3950 -3720 {lab=vssa}
+N 3950 -3720 3980 -3720 {lab=vssa}
+N 4190 -3920 4390 -3920 {lab=outp}
+N 4390 -3920 4490 -3920 {lab=outp}
+N 4490 -3920 4750 -3920 {lab=outp}
+N 4390 -3960 4390 -3920 {lab=outp}
+N 4390 -4050 4390 -4020 {lab=GND}
+N 4490 -3960 4490 -3920 {lab=outp}
+N 4490 -4050 4490 -4020 {lab=vcm}
+N 4750 -3960 4750 -3920 {lab=outp}
+N 4750 -4060 4750 -4020 {lab=fbp}
+N 4750 -4150 4750 -4120 {lab=vssa}
+N 4190 -3880 4390 -3880 {lab=outn}
+N 4390 -3880 4490 -3880 {lab=outn}
+N 4490 -3880 4750 -3880 {lab=outn}
+N 4390 -3880 4390 -3840 {lab=outn}
+N 4390 -3780 4390 -3750 {lab=GND}
+N 4490 -3880 4490 -3840 {lab=outn}
+N 4490 -3780 4490 -3750 {lab=vcm}
+N 4750 -3880 4750 -3840 {lab=outn}
+N 4750 -3780 4750 -3740 {lab=fbn}
+N 4750 -3680 4750 -3650 {lab=vssa}
+N 3650 -3920 3790 -3920 {lab=ga}
+N 3650 -3960 3650 -3920 {lab=ga}
+N 3570 -3970 3610 -3970 {lab=dfb}
+N 3570 -4010 3610 -4010 {lab=vssa}
+N 3650 -4060 3650 -4020 {lab=xp}
+N 3650 -3880 3790 -3880 {lab=gb}
+N 3650 -3880 3650 -3840 {lab=gb}
+N 3570 -3830 3610 -3830 {lab=dfb}
+N 3570 -3790 3610 -3790 {lab=vssa}
+N 3650 -3780 3650 -3740 {lab=xn}
+N 3650 -4150 3650 -4120 {lab=GND}
+N 3650 -3680 3650 -3650 {lab=GND}
+N 5130 -3960 5130 -3930 {lab=dfb}
+N 5130 -3870 5130 -3840 {lab=vssa}
+N 5050 -3920 5090 -3920 {lab=fbn}
+N 5050 -3880 5090 -3880 {lab=fbp}
+N 5470 -3970 5470 -3930 {lab=vdda}
+N 5470 -3870 5470 -3800 {lab=GND}
+N 5610 -3970 5610 -3930 {lab=vssa}
+N 5610 -3870 5610 -3800 {lab=GND}
+N 5750 -3970 5750 -3930 {lab=vcm}
+N 5750 -3870 5750 -3800 {lab=GND}
+N 5890 -3970 5890 -3930 {lab=rp}
+N 5890 -3870 5890 -3800 {lab=GND}
+N 6030 -3970 6030 -3930 {lab=rn}
+N 6030 -3870 6030 -3800 {lab=GND}
+N 6170 -3970 6170 -3930 {lab=c1}
+N 6170 -3870 6170 -3800 {lab=GND}
+N 6310 -3970 6310 -3930 {lab=c1b}
+N 6310 -3870 6310 -3800 {lab=GND}
+N 6450 -3970 6450 -3930 {lab=c2}
+N 6450 -3870 6450 -3800 {lab=GND}
+N 6590 -3970 6590 -3930 {lab=c2b}
+N 6590 -3870 6590 -3800 {lab=GND}
+N 6730 -3970 6730 -3930 {lab=vdda}
+N 6730 -3870 6730 -3830 {lab=ibias}
+N 5470 -3800 5610 -3800 {lab=GND}
+N 5610 -3800 5750 -3800 {lab=GND}
+N 5750 -3800 5890 -3800 {lab=GND}
+N 5890 -3800 6030 -3800 {lab=GND}
+N 6030 -3800 6170 -3800 {lab=GND}
+N 6170 -3800 6310 -3800 {lab=GND}
+N 6310 -3800 6450 -3800 {lab=GND}
+N 6450 -3800 6590 -3800 {lab=GND}
+N 5470 -3800 5470 -3770 {lab=GND}
+C {cc_ota_cc.sym} 3990 -3900 0 0 {name=xdut}
+C {devices/lab_pin.sym} 3900 -4170 0 1 {name=lr1 sig_type=std_logic lab=rp}
+C {devices/lab_pin.sym} 3920 -4140 0 1 {name=lr2 sig_type=std_logic lab=rn}
+C {devices/lab_pin.sym} 3940 -4110 0 1 {name=lr3 sig_type=std_logic lab=ibias}
+C {devices/lab_pin.sym} 3960 -4080 0 1 {name=lr4 sig_type=std_logic lab=vdda}
+C {devices/lab_pin.sym} 3880 -3570 0 1 {name=lr5 sig_type=std_logic lab=vcm}
+C {devices/lab_pin.sym} 3900 -3600 0 1 {name=lr6 sig_type=std_logic lab=c1}
+C {devices/lab_pin.sym} 3920 -3630 0 1 {name=lr7 sig_type=std_logic lab=c1b}
+C {devices/lab_pin.sym} 3940 -3660 0 1 {name=lr8 sig_type=std_logic lab=c2}
+C {devices/lab_pin.sym} 3960 -3690 0 1 {name=lr9 sig_type=std_logic lab=c2b}
+C {devices/lab_pin.sym} 3980 -3720 0 1 {name=lr10 sig_type=std_logic lab=vssa}
+C {devices/capa.sym} 4390 -3990 2 1 {name=CLP value="\{cload\}" m=1}
+C {devices/lab_pin.sym} 4390 -4050 0 0 {name=lr11 sig_type=std_logic lab=GND}
+C {devices/res.sym} 4490 -3990 2 1 {name=RLP value="\{rload\}" m=1}
+C {devices/lab_pin.sym} 4490 -4050 0 0 {name=lr12 sig_type=std_logic lab=vcm}
+C {devices/vsource.sym} 4750 -3990 0 0 {name=VBP value="dc 0 ac \{uv\}" savecurrent=true}
+C {devices/isource.sym} 4750 -4090 0 0 {name=IIP value="dc 0 ac \{ui\}"}
+C {devices/lab_pin.sym} 4750 -4020 0 0 {name=lr13 sig_type=std_logic lab=fbp}
+C {devices/lab_pin.sym} 4750 -4150 0 0 {name=lr14 sig_type=std_logic lab=vssa}
+C {devices/lab_pin.sym} 4280 -3920 0 1 {name=lo_outp sig_type=std_logic lab=outp}
+C {devices/capa.sym} 4390 -3810 0 0 {name=CLN value="\{cload\}" m=1}
+C {devices/gnd.sym} 4390 -3750 0 0 {name=lg56 lab=GND}
+C {devices/res.sym} 4490 -3810 0 0 {name=RLN value="\{rload\}" m=1}
+C {devices/lab_pin.sym} 4490 -3750 0 0 {name=lr15 sig_type=std_logic lab=vcm}
+C {devices/vsource.sym} 4750 -3810 2 1 {name=VBN value="dc 0 ac \{uv\} \{phn\}" savecurrent=true}
+C {devices/isource.sym} 4750 -3710 2 1 {name=IIN value="dc 0 ac \{ui\} \{phn\}"}
+C {devices/lab_pin.sym} 4750 -3780 0 0 {name=lr16 sig_type=std_logic lab=fbn}
+C {devices/lab_pin.sym} 4750 -3650 0 0 {name=lr17 sig_type=std_logic lab=vssa}
+C {devices/lab_pin.sym} 4280 -3880 0 1 {name=lo_outn sig_type=std_logic lab=outn}
+C {devices/vcvs.sym} 3650 -3990 2 1 {name=EFP value="1"}
+C {devices/lab_pin.sym} 3570 -3970 0 0 {name=lr18 sig_type=std_logic lab=dfb}
+C {devices/lab_pin.sym} 3570 -4010 0 0 {name=lr19 sig_type=std_logic lab=vssa}
+C {devices/vsource.sym} 3650 -4090 2 1 {name=VSP value="dc \{vicm\} ac \{asg\}" savecurrent=true}
+C {devices/lab_pin.sym} 3650 -4020 0 0 {name=lr20 sig_type=std_logic lab=xp}
+C {devices/lab_pin.sym} 3750 -3920 0 0 {name=li_inp sig_type=std_logic lab=ga}
+C {devices/vcvs.sym} 3650 -3810 0 0 {name=EFN value="-1"}
+C {devices/lab_pin.sym} 3570 -3830 0 0 {name=lr21 sig_type=std_logic lab=dfb}
+C {devices/lab_pin.sym} 3570 -3790 0 0 {name=lr22 sig_type=std_logic lab=vssa}
+C {devices/vsource.sym} 3650 -3710 0 0 {name=VSN value="dc \{vicm\} ac \{asg\} \{phs\}" savecurrent=true}
+C {devices/lab_pin.sym} 3650 -3780 0 0 {name=lr23 sig_type=std_logic lab=xn}
+C {devices/lab_pin.sym} 3750 -3880 0 0 {name=li_inn sig_type=std_logic lab=gb}
+C {devices/lab_pin.sym} 3650 -4150 0 0 {name=lr24 sig_type=std_logic lab=GND}
+C {devices/gnd.sym} 3650 -3650 0 0 {name=lg94 lab=GND}
+C {devices/vcvs.sym} 5130 -3900 0 0 {name=EFD value="0.5"}
+C {devices/lab_pin.sym} 5130 -3960 0 0 {name=lr25 sig_type=std_logic lab=dfb}
+C {devices/lab_pin.sym} 5130 -3840 0 0 {name=lr26 sig_type=std_logic lab=vssa}
+C {devices/lab_pin.sym} 5050 -3920 0 0 {name=lr27 sig_type=std_logic lab=fbn}
+C {devices/lab_pin.sym} 5050 -3880 0 0 {name=lr28 sig_type=std_logic lab=fbp}
+C {devices/vsource.sym} 5470 -3900 0 0 {name=VDDA value="dc \{vh\} ac \{asup\}" savecurrent=true}
+C {devices/lab_pin.sym} 5470 -3970 0 0 {name=lr29 sig_type=std_logic lab=vdda}
+C {devices/vsource.sym} 5610 -3900 0 0 {name=VSSA value="0" savecurrent=true}
+C {devices/lab_pin.sym} 5610 -3970 0 0 {name=lr30 sig_type=std_logic lab=vssa}
+C {devices/vsource.sym} 5750 -3900 0 0 {name=VCM value="\{vcm\}" savecurrent=true}
+C {devices/lab_pin.sym} 5750 -3970 0 0 {name=lr31 sig_type=std_logic lab=vcm}
+C {devices/vsource.sym} 5890 -3900 0 0 {name=VRP value="\{vcm\}" savecurrent=true}
+C {devices/lab_pin.sym} 5890 -3970 0 0 {name=lr32 sig_type=std_logic lab=rp}
+C {devices/vsource.sym} 6030 -3900 0 0 {name=VRN value="\{vcm\}" savecurrent=true}
+C {devices/lab_pin.sym} 6030 -3970 0 0 {name=lr33 sig_type=std_logic lab=rn}
+C {devices/vsource.sym} 6170 -3900 0 0 {name=VC1 value="\{vh\}" savecurrent=true}
+C {devices/lab_pin.sym} 6170 -3970 0 0 {name=lr34 sig_type=std_logic lab=c1}
+C {devices/vsource.sym} 6310 -3900 0 0 {name=VC1B value="0" savecurrent=true}
+C {devices/lab_pin.sym} 6310 -3970 0 0 {name=lr35 sig_type=std_logic lab=c1b}
+C {devices/vsource.sym} 6450 -3900 0 0 {name=VC2 value="0" savecurrent=true}
+C {devices/lab_pin.sym} 6450 -3970 0 0 {name=lr36 sig_type=std_logic lab=c2}
+C {devices/vsource.sym} 6590 -3900 0 0 {name=VC2B value="\{vh\}" savecurrent=true}
+C {devices/lab_pin.sym} 6590 -3970 0 0 {name=lr37 sig_type=std_logic lab=c2b}
+C {devices/isource.sym} 6730 -3900 0 0 {name=IB value="\{ib\}"}
+C {devices/lab_pin.sym} 6730 -3970 0 0 {name=lr38 sig_type=std_logic lab=vdda}
+C {devices/lab_pin.sym} 6730 -3830 0 0 {name=lr39 sig_type=std_logic lab=ibias}
+C {devices/gnd.sym} 5470 -3770 0 0 {name=lgbus lab=GND}
+C {sky130_fd_pr/corner.sym} 2750 -3380 0 0 {name=CORNER only_toplevel=true corner=tt}
+C {devices/code_shown.sym} 3010 -3390 0 0 {name=SETUP only_toplevel=false value=".temp 27
+.param p_vdda=2.97 p_vddd=1.8 p_vref=1.2 p_ib=2.5e-06
 .param p_cl=2e-12 p_dvcm=0.05
 .csparam p_vdda=\{p_vdda\}
 .csparam p_vddd=\{p_vddd\}
@@ -180,7 +249,7 @@ C {devices/code_shown.sym} -700 830 0 0 {name=SETUP only_toplevel=false value=".
 .param asg=0 phs=180 asup=0
 
 .nodeset v(outp)=\{vcm\} v(outn)=\{vcm\} v(ga)=\{vicm\} v(gb)=\{vicm\}"}
-C {devices/code_shown.sym} -700 1230 0 0 {name=CONTROL only_toplevel=false value=".control
+C {devices/code_shown.sym} 3660 -3400 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=4
 save all
 op
@@ -303,75 +372,7 @@ setplot $pcur
 print t0_dm fu_dm pm_dm gm_dm acl f3db peak_db cmrr psrr psrr_cm idd power
 write tb_ota_cc_ug_gpm.raw
 .endc"}
-C {devices/launcher.sym} 3460 -500 0 0 {name=hwave
+C {devices/launcher.sym} 5200 -3410 0 0 {name=hwave
 descr="Load waveforms"
 tclcommand="xschem raw_read $netlist_dir/tb_ota_cc_ug_gpm_wave.raw dc"
-}
-T {Loop gain |T| (dB): phase margin is read where it crosses 0 dB} 3380 -340 0 0 0.4 0.4 {}
-B 2 3380 -290 5180 90 {flags=graph
-y1=-60
-y2=120
-ypos1=0
-ypos2=2
-divy=5
-subdivy=1
-unity=1
-x1=0
-x2=9
-divx=5
-subdivx=8
-xlabmag=1.0
-ylabmag=1.0
-node="tdb"
-color="4"
-dataset=-1
-unitx=1
-logx=1
-logy=0
-}
-T {Loop phase (deg): phase margin = 180 + this at the 0 dB crossing} 3380 190 0 0 0.4 0.4 {}
-B 2 3380 240 5180 620 {flags=graph
-y1=-360
-y2=0
-ypos1=0
-ypos2=2
-divy=5
-subdivy=1
-unity=1
-x1=0
-x2=9
-divx=5
-subdivx=8
-xlabmag=1.0
-ylabmag=1.0
-node="tph"
-color="4"
-dataset=-1
-unitx=1
-logx=1
-logy=0
-}
-T {Closed loop (dB): differential in (0 dB), CM in, VDDA in} 3380 720 0 0 0.4 0.4 {}
-B 2 3380 770 5180 1150 {flags=graph
-y1=-300
-y2=20
-ypos1=0
-ypos2=2
-divy=5
-subdivy=1
-unity=1
-x1=0
-x2=9
-divx=5
-subdivx=8
-xlabmag=1.0
-ylabmag=1.0
-node="hcl
-hcm
-hps"
-color="4 7 10"
-dataset=-1
-unitx=1
-logx=1
-logy=0
 }

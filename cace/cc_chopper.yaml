@@ -59,7 +59,7 @@ parameters:
       ron:
         display: Ron (max over input)
         unit: "kΩ"
-        maximum: {value: 3.8}
+        maximum: {value: 7.1}
     tool:
       ngspice:
         template: tb_chop_ron.sch

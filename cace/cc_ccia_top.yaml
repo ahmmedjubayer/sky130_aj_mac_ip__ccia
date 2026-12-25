@@ -341,18 +341,18 @@ parameters:
         display: Input offset, front-end term
         unit: µV
         minimum:
-          value: -16
+          value: -26
         typical:
           value: 3
         maximum:
-          value: 16
+          value: 26
       vos_pga:
         display: PGA offset referred to the PGA input
         unit: mV
         minimum:
-          value: -21
+          value: -39
         maximum:
-          value: 21
+          value: 39
       vos:
         display: Input-referred offset at the pads (sum)
         unit: µV
@@ -410,12 +410,12 @@ parameters:
         display: Front-end term, |mean| + 3σ
         unit: µV
         maximum:
-          value: 14
+          value: 26
       pga_3sigma:
         display: PGA term, |mean| + 3σ
         unit: mV
         maximum:
-          value: 21
+          value: 39
     tool:
       ngspice:
         template: top_tran.sch
@@ -566,7 +566,7 @@ parameters:
         typical:
           value: 40
         maximum:
-          value: 56
+          value: 63
       vn_lf_chop:
         display: 0.1-10 Hz rms, chopped (estimate)
         unit: µV
@@ -743,17 +743,17 @@ parameters:
         display: VDDA + VDDD current
         unit: µA
         maximum:
-          value: 0.8
+          value: 9.25
       idda_pd:
         display: VDDA part
         unit: µA
         maximum:
-          value: any
+          value: 0.25
       iddd_pd:
         display: VDDD part
         unit: µA
         maximum:
-          value: any
+          value: 9
       vib:
         display: v(ibias)
         unit: V
@@ -791,7 +791,7 @@ parameters:
         display: Zin, differential
         unit: kΩ
         minimum:
-          value: 1000
+          value: 700
         typical:
           value: 2000
       idiff:

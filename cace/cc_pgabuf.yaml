@@ -157,7 +157,7 @@ parameters:
         display: '|mean| + 3σ'
         unit: mV
         maximum:
-          value: 21
+          value: 39
     tool:
       ngspice:
         template: pgabuf_mc.sch

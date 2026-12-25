@@ -39,3 +39,4 @@
 *.zip
 __pycache__/
 *.pyc
+netlist/

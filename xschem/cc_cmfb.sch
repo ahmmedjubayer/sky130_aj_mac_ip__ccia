@@ -43,7 +43,6 @@ N 1420 180 1420 300 {lab=vcmfb}
 N 1420 300 1500 300 {lab=vcmfb}
 N 1500 210 1500 850 {lab=vcmfb}
 N 1500 600 1580 600 {lab=vcmfb}
-N 0 1000 1420 1000 {lab=vss}
 N -0 0 1420 -0 {lab=vdd}
 N 30 480 80 480 {lab=cms}
 N 1200 480 1290 480 {lab=cms}
@@ -56,10 +55,11 @@ N 260 780 260 870 {lab=nd}
 N 220 870 260 870 {lab=nd}
 N 180 900 180 1000 {lab=vss}
 N 180 590 180 760 {lab=nd}
-N 510 780 640 780 {lab=n3}
-N 510 780 510 840 {lab=n3}
-N 260 870 550 870 {lab=nd}
-N 510 900 510 1000 {lab=vss}
+N 390 780 390 840 {lab=n3}
+N 390 900 390 1000 {lab=vss}
+N 260 870 350 870 {lab=nd}
+N 390 780 640 780 {lab=n3}
+N 0 1000 1420 1000 {lab=vss}
 C {devices/ipin.sym} 90 30 0 0 {name=p1 lab=op}
 C {devices/ipin.sym} 90 70 0 0 {name=p2 lab=on}
 C {devices/ipin.sym} 90 110 0 0 {name=p3 lab=vcm}
@@ -145,7 +145,7 @@ C {devices/lab_pin.sym} 1350 480 0 1 {name=l42 sig_type=std_logic lab=on}
 C {devices/lab_pin.sym} 1210 480 3 1 {name=l43 sig_type=std_logic lab=cms}
 C {devices/lab_pin.sym} 0 500 3 0 {name=l44 sig_type=std_logic lab=vss}
 C {devices/lab_pin.sym} 1320 500 1 1 {name=l45 sig_type=std_logic lab=vss}
-C {devices/lab_pin.sym} 510 810 0 1 {name=l70 sig_type=std_logic lab=n3}
+C {devices/lab_pin.sym} 390 810 0 0 {name=l70 sig_type=std_logic lab=n3}
 C {stk/stk_n5_4d.sym} 200 870 0 1 {name=MF8
 W=2
 nf=2
@@ -154,7 +154,7 @@ body=vss
 spiceprefix=X
 }
 C {devices/lab_pin.sym} 260 790 0 1 {name=l72 sig_type=std_logic lab=nd}
-C {stk/stk_n5_4d.sym} 530 870 0 1 {name=MF11
+C {stk/stk_n5_4d.sym} 370 870 0 0 {name=MF11
 W=2
 nf=2
 mult=2

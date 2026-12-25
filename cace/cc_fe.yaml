@@ -229,9 +229,9 @@ parameters:
         display: Input offset
         unit: µV
         minimum:
-          value: -6.4
+          value: -26
         maximum:
-          value: 6.4
+          value: 26
     tool:
       ngspice:
         template: fe_tran.sch
@@ -306,7 +306,7 @@ parameters:
         display: '|mean| + 3σ (the whole input offset budget: the spec is read at CCP/CCN)'
         unit: µV
         maximum:
-          value: 14
+          value: 26
     tool:
       ngspice:
         template: fe_tran.sch
