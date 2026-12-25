@@ -88,20 +88,7 @@ Rules that keep every schematic resolvable after a move or rename:
 - Keep new cells in `xschem/` and new stacks in `xschem/stk/`.
 - Start xschem from `xschem/` or `xschem/tb/` (or pass `--rcfile <path>/xschemrc`).
 
-## Renaming the project folder
-
-```bash
-cd /foss/designs
-mv ccia_sky130 sky130_aj_mac_ip__ccia          # the folder name is not stored in any schematic
-cd sky130_aj_mac_ip__ccia
-grep -rn "ccia_sky130" --include=*.sh --include=*.py --include=*.yaml --include=xschemrc --include=*.md .
-cd xschem && xschem -q -x -n -s -o /tmp/chk cc_ccia_top.sch; echo $?   # 0 = every symbol found
-```
-
-CACE datasheets use `root: ..` (relative), so they need no change. On GitHub, rename the repository in its
-Settings page; `git remote set-url origin <new url>` updates your clone.
-
-## Running
+## How to reproduce the results
 
 ```bash
 cd xschem/tb && xschem tb_top_wave.sch     # Simulate, then Ctrl-click "Load waves" to fill the graphs
