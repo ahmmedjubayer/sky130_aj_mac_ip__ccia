@@ -42,3 +42,5 @@ __pycache__/
 netlist/
 xschem/tb_old/
 docs/
+cace/scripts/cace_gain_error.py
+cace/scripts/cace_mc_3sigma_cc.py
