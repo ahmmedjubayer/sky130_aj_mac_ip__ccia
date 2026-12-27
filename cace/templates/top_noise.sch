@@ -197,6 +197,8 @@ C {devices/code_shown.sym} -1500 1440.0 0 0 {name=SETUP only_toplevel=false valu
 C {devices/code_shown.sym} -1500 1820.0 0 0 {name=CONTROL only_toplevel=false value=".control
 * noise analysis does not run with KLU (CACE default): use the sparse solver
 option sparse
+* the sources save their currents (.save lines); without save all, .noise has no data to save and aborts
+save all
 set num_threads=CACE\{jobs\}
 let fw = CACE\{fwhite\}
 set fw = $&fw

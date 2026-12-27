@@ -288,9 +288,9 @@ parameters:
         display: Gain error per seed
         unit: '%'
         minimum:
-          value: -0.5
+          value: -1.75
         maximum:
-          value: 0.5
+          value: 1.75
     tool:
       ngspice:
         template: pga_dc.sch

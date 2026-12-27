@@ -54,9 +54,9 @@ let tstop = 5/CACE\{fclk\}
 set tstop = $&tstop
 tran 0.5n $tstop
 meas tran gap1 trig v(p1) val=$vth fall=2 targ v(p2) val=$vth rise=2
-meas tran gap2 trig v(p2) val=$vth fall=2 targ v(p1) val=$vth rise=3
+meas tran gap2 trig v(p2) val=$vth fall=2 targ v(p1) val=$vth rise=2
 meas tran th1 trig v(p1) val=$vth rise=2 targ v(p1) val=$vth fall=2
-meas tran th2 trig v(p2) val=$vth rise=2 targ v(p2) val=$vth fall=2
+meas tran th2 trig v(p2) val=$vth rise=2 targ v(p2) val=$vth fall=3
 let dmis = th1 - th2
 meas tran sk trig v(p1) val=$vth rise=2 targ v(p1b) val=$vth fall=2
 let skew = abs(sk)

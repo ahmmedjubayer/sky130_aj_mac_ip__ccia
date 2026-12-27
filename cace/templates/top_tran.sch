@@ -228,12 +228,12 @@ let vos_cc = vcc_avg/100
 let vos_pga = (vo_avg - $gnom*vcc_avg)/(1 + $gnom)
 * ripple = amplitude of the fchop fundamental over the last 4 chopper periods (V): the up-modulated offset
 * that the RRL removes; chopper spikes and the slow signal are not counted
-let fnom = 4/($tstop-$t0)
+let fnom = 4/($tstop - $t0)
 let vsn = vo*sin(2*pi*fnom*time)
 let vcs = vo*cos(2*pi*fnom*time)
 meas tran rs integ vsn from=$t0 to=$tstop
 meas tran rc integ vcs from=$t0 to=$tstop
-let ripple = 2*sqrt(rs*rs + rc*rc)/($tstop-$t0)
+let ripple = 2*sqrt(rs*rs + rc*rc)/($tstop - $t0)
 meas tran ia avg i(vdda) from=$t0 to=$tstop
 meas tran id avg i(vddd) from=$t0 to=$tstop
 let vpads = v(ana0)+v(ana1)

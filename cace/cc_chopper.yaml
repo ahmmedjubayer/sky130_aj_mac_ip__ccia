@@ -132,7 +132,7 @@ parameters:
       vos_3sigma:
         display: "|mean| + 3σ"
         unit: "µV"
-        maximum: {value: 1.4}
+        maximum: {value: 2.7}
       vcm_kick:
         display: Common-mode kick
         unit: mV

@@ -113,14 +113,20 @@ parameters:
     description: out_clip differential threshold, hysteresis, dsl_sat fraction of VDDA
     spec:
       vclip_diff:
-        display: out_clip threshold, diff
+        display: out_clip threshold, diff (VDDA/3 by design)
         unit: V
-        minimum:
-          value: 1.06
         typical:
           value: 1.1
         maximum:
-          value: 1.14
+          value: any
+      vclip_frac:
+        display: out_clip threshold, diff / VDDA
+        minimum:
+          value: 0.3212
+        typical:
+          value: 0.3333
+        maximum:
+          value: 0.3455
       hyst:
         display: Hysteresis
         unit: mV
@@ -144,6 +150,7 @@ parameters:
         - vclip_diff
         - hyst
         - vsat_frac
+        - vclip_frac
     conditions:
       vdda:
         enumerate:

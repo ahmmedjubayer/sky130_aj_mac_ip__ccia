@@ -86,7 +86,8 @@ meas dc vsat_dn when v(dsl_sat)=$vth fall=1
 let vclip_diff = 2*(dc1.vclip_up - (CACE\{vdda\}/2))
 let hyst = dc1.vclip_up - dc2.vclip_dn
 let vsat_frac = dc3.vsat_up/CACE\{vdda\}
+let vclip_frac = vclip_diff/CACE\{vdda\}
 let vclip_up = dc1.vclip_up
-echo $&vclip_up $&vclip_diff $&hyst $&vsat_frac > CACE\{filename\}_CACE\{N\}.data
+echo $&vclip_up $&vclip_diff $&hyst $&vsat_frac $&vclip_frac > CACE\{filename\}_CACE\{N\}.data
 quit
 .endc"}

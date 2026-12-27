@@ -96,7 +96,8 @@ C {devices/code_shown.sym} -1500 560.0 0 0 {name=SETUP only_toplevel=false value
 C {devices/code_shown.sym} -1500 820.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save v(op) v(on)
-tran 1u 3m
+* uic: power-up from 0 V; the DC op of this bench does not converge
+tran 1u 3m uic
 let vo = v(op)-v(on)
 let vs = vo*sin(2*pi*1e3*time)
 let vc = vo*cos(2*pi*1e3*time)

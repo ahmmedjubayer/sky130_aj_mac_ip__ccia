@@ -285,6 +285,13 @@ parameters:
     display: Gain per PGA code
     description: DC-coupled (dsl_en 0), 10 mV / gain input
     spec:
+      step_err:
+        display: PGA step error, worst step against nominal
+        unit: dB
+        minimum:
+          value: -0.5
+        maximum:
+          value: 0.5
       gain_db:
         display: Gain
         unit: dB
@@ -313,6 +320,10 @@ parameters:
         - clkok
         - vos_cc
         - vos_pga
+        collate: g
+        script: cace_pga_step.py
+        script_variables:
+        - step_err
     conditions:
       corner:
         enumerate:
@@ -337,6 +348,21 @@ parameters:
       the proposal''s 20 uV; the unchopped PGA term is specified referred to the PGA input (vos_pga); the pad value
       (vos) is their sum'
     spec:
+      drift_cc:
+        display: Front-end offset drift, box method -40 to 110 C
+        unit: nV/°C
+        maximum:
+          value: 18
+      drift_pga_x1:
+        display: PGA offset drift at the PGA input, x1 (box method)
+        unit: µV/°C
+        maximum:
+          value: 55
+      drift_pga_x10:
+        display: PGA offset drift at the PGA input, x10 (box method)
+        unit: µV/°C
+        maximum:
+          value: 58
       vos_cc:
         display: Input offset, front-end term
         unit: µV
@@ -374,6 +400,12 @@ parameters:
         - clkok
         - vos_cc
         - vos_pga
+        collate: temperature
+        script: cace_drift.py
+        script_variables:
+        - drift_cc
+        - drift_pga_x1
+        - drift_pga_x10
     conditions:
       corner:
         enumerate:
@@ -926,3 +958,112 @@ parameters:
         maximum:
           value: 0
     tool: klayout_lvs
+  cmrr:
+    display: CMRR (2 kHz, 0.5 V pp common mode)
+    description: 'Both inputs carry the same 0.25 V amplitude sine at 2 kHz on top of VICM. The 2 kHz tone at the pads
+      is found by sine/cosine correlation over the last 1 ms and referred to the input through the nominal gain
+      (100 x PGA gain). Mismatch corner tt_mm, 5 seeds: without mismatch only device symmetry sets the common-mode
+      gain. The proposal gives DC and 50/60 Hz; 2 kHz keeps the run short and is usually the harder case.'
+    spec:
+      cmrr_db:
+        display: CMRR at the pads
+        unit: dB
+        minimum:
+          value: 80
+      cmrr_fe_db:
+        display: CMRR at the front-end output
+        unit: dB
+        minimum:
+          value: any
+    tool:
+      ngspice:
+        template: top_sine.sch
+        format: ascii
+        suffix: .data
+        variables: [grel_db, gdc_db, cmrr_db, cmrr_fe_db, psrr_db, psrr_fe_db, a_out, a_fe]
+    conditions:
+      corner: {enumerate: [tt_mm]}
+      seed: {minimum: 1, maximum: 5, step: linear, stepsize: 1}
+      temperature: {enumerate: [27]}
+      g: {enumerate: [0]}
+      vd: {enumerate: [0]}
+      acm: {enumerate: [0.25]}
+      adm: {enumerate: [0]}
+      aps: {enumerate: [0]}
+      fsig: {enumerate: [2000]}
+      tsig: {enumerate: [0.0003]}
+      twin: {enumerate: [0.001]}
+      tstop: {enumerate: [0.0018]}
+  psrr:
+    display: PSRR, VDDA (2 kHz)
+    description: 'A 0.1 V amplitude sine at 2 kHz in series with VDDA (source VPS). The 2 kHz tone at the pads is found
+      by sine/cosine correlation over the last 1 ms and referred to the input through the nominal gain (100 x PGA
+      gain). The proposal gives DC and 50/60 Hz; 2 kHz keeps the run short and is usually the harder case.'
+    spec:
+      psrr_db:
+        display: PSRR at the pads
+        unit: dB
+        minimum:
+          value: 70
+      psrr_fe_db:
+        display: PSRR at the front-end output
+        unit: dB
+        minimum:
+          value: any
+    tool:
+      ngspice:
+        template: top_sine.sch
+        format: ascii
+        suffix: .data
+        variables: [grel_db, gdc_db, cmrr_db, cmrr_fe_db, psrr_db, psrr_fe_db, a_out, a_fe]
+    conditions:
+      corner: {enumerate: [tt, ss, ff]}
+      temperature: {enumerate: [27]}
+      g: {enumerate: [0, 3]}
+      vd: {enumerate: [0]}
+      acm: {enumerate: [0]}
+      adm: {enumerate: [0]}
+      aps: {enumerate: [0.1]}
+      fsig: {enumerate: [2000]}
+      tsig: {enumerate: [0.0003]}
+      twin: {enumerate: [0.001]}
+      tstop: {enumerate: [0.0018]}
+  bandwidth:
+    display: Upper -3 dB bandwidth
+    description: 'Differential input = 1 mV DC + 1 mV amplitude sine (both divided by the PGA gain), at 1 kHz and 5 kHz.
+      The gain at fsig is taken relative to the DC gain of the same run. The bandwidth lies between 1 and 5 kHz when the
+      1 kHz point is above -3 dB and the 5 kHz point below.'
+    spec:
+      g1k_db:
+        display: Gain at 1 kHz relative to DC
+        unit: dB
+        minimum:
+          value: -3
+      g5k_db:
+        display: Gain at 5 kHz relative to DC
+        unit: dB
+        maximum:
+          value: -3
+    tool:
+      ngspice:
+        template: top_sine.sch
+        format: ascii
+        suffix: .data
+        variables: [grel_db, gdc_db, cmrr_db, cmrr_fe_db, psrr_db, psrr_fe_db, a_out, a_fe]
+        collate: fsig
+        script: cace_bw.py
+        script_variables:
+        - g1k_db
+        - g5k_db
+    conditions:
+      corner: {enumerate: [tt, ss, ff]}
+      temperature: {enumerate: [27]}
+      g: {enumerate: [0, 3]}
+      vd: {enumerate: [0.001]}
+      acm: {enumerate: [0]}
+      adm: {enumerate: [0.001]}
+      aps: {enumerate: [0]}
+      fsig: {enumerate: [1000, 5000]}
+      tsig: {enumerate: [0.0003]}
+      twin: {enumerate: [0.001]}
+      tstop: {enumerate: [0.0018]}

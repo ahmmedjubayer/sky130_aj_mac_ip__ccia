@@ -183,7 +183,7 @@ parameters:
         step: linear
         stepsize: 1
   noise:
-    display: Back-end noise referred to the CCIA input
+    display: Back-end noise referred to the CCIA input, x10 (code 3)
     description: 'Unchopped PGA + both buffers, .noise from the PGA input (differential) to the pads into 100 kohm
       || 30 pF, divided by the front-end gain (100). The limits leave room for the chopped front end (19.2 nV/rtHz
       white): sqrt(70^2 - 19.2^2) nV/rtHz and sqrt(0.25^2 - 0.06^2) uV. pga_lf = PGA alone; buf_share = buffers''
@@ -245,8 +245,56 @@ parameters:
         - 110
       code:
         enumerate:
-        - 0
         - 3
+  noise_x1:
+    display: Back-end noise referred to the CCIA input, x1 (code 0)
+    description: 'Same bench as noise, PGA x1. Limit for 0.1-10 Hz from the approved x1 row (max 0.73 uV rms
+      total): 1.5 x worst (0.467 uV, ff 110 C), below sqrt(0.73^2 - 0.06^2) = 0.727 uV. No approved 1 Hz or 10 Hz
+      density row at x1, so those are reported only'
+    spec:
+      rti_1:
+        display: 1 Hz, at the CCIA input
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_10:
+        display: 10 Hz, at the CCIA input
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_lf:
+        display: 0.1-10 Hz rms, at the CCIA input
+        unit: µV
+        maximum:
+          value: 0.70
+    tool:
+      ngspice:
+        template: pgabuf_noise.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - rti_1
+        - rti_10
+        - rti_1k
+        - rti_lf
+        - pga_lf
+        - buf_share
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+        - sf
+        - fs
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      code:
+        enumerate:
+        - 0
   magic_area:
     display: Area
     spec:

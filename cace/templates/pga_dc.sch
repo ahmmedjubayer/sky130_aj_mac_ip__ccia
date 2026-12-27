@@ -96,8 +96,8 @@ C {devices/code_shown.sym} -1500 560.0 0 0 {name=SETUP only_toplevel=false value
 C {devices/code_shown.sym} -1500 820.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save i(vdda) v(on) v(op) v(vdn)
-op
-let idd = -i(vdda) - CACE\{ib\}
+* no DC op: it fails to converge (gmin and source stepping) and can settle in the both-outputs-high state;
+* the run powers up from 0 V instead (uic) and the current is taken from the settled transient
 let gnom = (1 + (CACE\{code\} eq 1) + 4*(CACE\{code\} eq 2) + 9*(CACE\{code\} eq 3))
 set gnom = $&gnom
 let vdm = 1/(1 + (CACE\{code\} eq 1) + 4*(CACE\{code\} eq 2) + 9*(CACE\{code\} eq 3))
@@ -108,7 +108,7 @@ let vstp = 0.01/(1 + (CACE\{code\} eq 1) + 4*(CACE\{code\} eq 2) + 9*(CACE\{code
 set vstp = $&vstp
 * quasi-static transfer: a slow ramp instead of a dc sweep. The dc sweep jumps to an unstable
 * both-outputs-high equilibrium of the OTA at some points (a transient from that state recovers in 20 us)
-tran 5u 5.6m
+tran 5u 5.6m uic
 let vo = v(op)-v(on)
 meas tran va find vo at=2.85m
 meas tran vb find vo at=3.35m
@@ -125,7 +125,8 @@ let inl = devmax/abs(g*$vdm)
 let ocm = (v(op)+v(on))/2
 meas tran ocm0 find ocm at=3.1m
 let ocm_err = ocm0 - CACE\{vdda\}/2
-let idd = op1.idd
+meas tran ia avg i(vdda) from=3.0m to=3.2m
+let idd = -ia - CACE\{ib\}
 echo $&g $&gerr $&inl $&ocm_err $&idd > CACE\{filename\}_CACE\{N\}.data
 quit
 .endc"}

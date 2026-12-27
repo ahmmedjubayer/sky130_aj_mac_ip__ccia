@@ -238,7 +238,10 @@ let gdrop_db = 40 + db($gnom) - gain_db
 meas tran vo_dc avg vo from=$t0 to=$tstop
 let vdsl = v(xdut.dslp)-v(xdut.dsln)
 meas tran vdsl_a find vdsl at=$t0
-meas tran vdsl_b find vdsl at=$tstop
+* find at=$tstop is out of interval (the last time point can fall just short of tstop)
+let tb = $tstop - 1u
+set tb = $&tb
+meas tran vdsl_b find vdsl at=$tb
 let dsl_drift = vdsl_b - vdsl_a
 meas tran sat avg v(dsl_sat) from=$t0 to=$tstop
 echo $&gain_db $&gdrop_db $&vo_dc $&vdsl_b $&dsl_drift $&sat > CACE\{filename\}_CACE\{N\}.data

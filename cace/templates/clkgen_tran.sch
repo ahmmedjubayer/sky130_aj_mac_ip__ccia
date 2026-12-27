@@ -114,7 +114,9 @@ C {devices/code_shown.sym} -1500 1570.0 0 0 {name=SETUP only_toplevel=false valu
 .param vcm=\{vh/2\} fclk=CACE\{fclk\} fs=CACE\{fs\}
 .param hs=CACE\{hs\} ce=CACE\{ce\} cl=CACE\{cl\}
 .param trc=CACE\{trc\}
-.option seed=CACE\{seed=1\}"}
+.option seed=CACE\{seed=1\}
+* reltol 1e-4: with the default 1e-3 the dfxbp_1 dividers miscount in simulation (missed or extra toggles)
+.option reltol=1e-4"}
 C {devices/code_shown.sym} -1500 1850.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save i(vddd) v(c1) v(c1b) v(c2) v(r1)
@@ -127,9 +129,9 @@ meas tran ta when v(c1)=$vth rise=2
 meas tran tb when v(c1)=$vth rise=3
 let fch = 1/(tb-ta)
 meas tran gap1 trig v(c1) val=$vth fall=2 targ v(c2) val=$vth rise=2
-meas tran gap2 trig v(c2) val=$vth fall=2 targ v(c1) val=$vth rise=3
+meas tran gap2 trig v(c2) val=$vth fall=2 targ v(c1) val=$vth rise=2
 meas tran th1 trig v(c1) val=$vth rise=2 targ v(c1) val=$vth fall=2
-meas tran th2 trig v(c2) val=$vth rise=2 targ v(c2) val=$vth fall=2
+meas tran th2 trig v(c2) val=$vth rise=2 targ v(c2) val=$vth fall=3
 let dmis = th1 - th2
 let duty_err = dmis*fch
 meas tran sk trig v(c1) val=$vth rise=2 targ v(c1b) val=$vth fall=2
