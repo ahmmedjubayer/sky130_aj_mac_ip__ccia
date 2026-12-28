@@ -1,4 +1,4 @@
-# CACE datasheet: cc_ccia_top. Limits are the pre-layout design targets (spec margins)
+# CACE datasheet: cc_ccia_top. Limits are the approved specification (proposal with the December 2026 update)
 # Run: cace/run_cace.sh cc_ccia_top pre | pre-p <param> | pex | post | post-p <param> | all
 name: cc_ccia_top
 description: Chopper-stabilized CCIA (40 dB, PGA x1..x10), SKY130. Top-level checks.
@@ -301,9 +301,9 @@ parameters:
         display: Gain error
         unit: dB
         minimum:
-          value: -0.8
+          value: -1
         maximum:
-          value: 0.8
+          value: 1
     tool:
       ngspice:
         template: top_tran.sch
@@ -495,7 +495,7 @@ parameters:
         display: Suppression
         unit: dB
         minimum:
-          value: 26
+          value: 20
     tool:
       ngspice:
         template: top_tran.sch
@@ -545,14 +545,14 @@ parameters:
         display: VDDA current
         unit: µA
         maximum:
-          value: 293
+          value: 345
       iddd:
         display: VDDD current
         unit: µA
         typical:
           value: 5
         maximum:
-          value: 12.75
+          value: 15
     tool:
       ngspice:
         template: top_tran.sch
@@ -660,11 +660,11 @@ parameters:
       fhp_ratio:
         display: f_HP / nominal
         minimum:
-          value: 0.6
+          value: 0.5
         typical:
           value: 1
         maximum:
-          value: 1.6
+          value: 2
     tool:
       ngspice:
         template: top_hpf.sch
@@ -701,11 +701,11 @@ parameters:
       fhp_ratio:
         display: f_HP / nominal
         minimum:
-          value: 0.6
+          value: 0.5
         typical:
           value: 1
         maximum:
-          value: 1.6
+          value: 2
     tool:
       ngspice:
         template: top_hpf.sch
@@ -870,7 +870,7 @@ parameters:
         display: Gain drop
         unit: dB
         maximum:
-          value: 0.8
+          value: 1
       gain_db:
         display: Gain at fsig
         unit: dB

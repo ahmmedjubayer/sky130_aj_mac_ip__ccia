@@ -200,6 +200,9 @@ C {devices/code_shown.sym} -1500 1440.0 0 0 {name=SETUP only_toplevel=false valu
 Iosf xdut.xfe.xota.f1 xdut.xfe.xota.f2 \{ios\}
 .option seed=CACE\{seed=1\}
 .option trtol=1
+* reltol 1e-4: with the default 1e-3 the clock divider (dfxbp_1) miscounts at -40 C / VDDD 1.71 V
+* (one 68.75 us chopping period instead of 50 us); checked exact with 1e-4
+.option reltol=1e-4
 * DC servo started at its settled value: ideal switches hold the integrator inputs (net3/net7) at VCM and its outputs (net4/net8) at VCM +- 10 voff until thold, then open (the sources ramp with the supplies)
 .param thold=200u
 Vhold hold 0 PWL(0 1 \{thold\} 1 \{thold+1u\} 0)

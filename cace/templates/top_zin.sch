@@ -196,7 +196,10 @@ C {devices/code_shown.sym} -1500 1440.0 0 0 {name=SETUP only_toplevel=false valu
 * (same nodes the RRL corrects). ios = 0 for every other test
 Iosf xdut.xfe.xota.f1 xdut.xfe.xota.f2 \{ios\}
 .option seed=CACE\{seed=1\}
-.option trtol=1"}
+.option trtol=1
+* reltol 1e-4: with the default 1e-3 the clock divider (dfxbp_1) miscounts at -40 C / VDDD 1.71 V
+* (one 68.75 us chopping period instead of 50 us); checked exact with 1e-4
+.option reltol=1e-4"}
 C {devices/code_shown.sym} -1500 1880.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save i(vip) i(vin)

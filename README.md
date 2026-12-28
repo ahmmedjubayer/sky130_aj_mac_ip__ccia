@@ -12,7 +12,7 @@ organizers (December 2026).
 
 ## Simulation notes
 
-Limits in the CACE datasheets are pre-layout design targets: 1.5 × the simulated worst case (÷ 1.5 for minimum limits; currents 1.3 ×, leakage and digital switching 2 ×; ratio specifications keep the proposal's limits; Monte Carlo σ at its 95 % upper confidence bound).
+Limits in `cace/cc_ccia_top.yaml` are the approved specification: the proposal's target specification with the December 2026 update ("Proposed" column), which the organizers accepted. In the changed rows, maximum limits are 1.5 × the simulated worst case and minimum limits the worst case ÷ 1.5; leakage and digital switching currents use 2 ×, and some noise limits carry extra margin for sky130 flicker-model uncertainty. Ratio specifications (gain error, high-pass corner, CMRR, PSRR) and the unchanged rows keep the proposal's limits; the VDDA current limit is the sum of the front-end, PGA and output-buffer rows. Monte Carlo σ is taken at its 95 % upper confidence bound. Limits in the block datasheets are design targets for each block, not part of the specification; a block may miss its own target as long as the top level meets the specification. Block targets set from simulation use the same rules, with 1.3 × for supply currents.
 
 Top-level transient testbenches use ngspice `.option trtol=1`: with the default time-step control, a 20 ns step
 mis-simulated the clock divider.
@@ -32,7 +32,7 @@ sky130_aj_mac_ip__ccia/
 │   ├── tb/                   standalone testbenches (tb_<block>_<test>.sch) + tb_top_wave.sch with graphs
 │   └── simulations/          netlists and results (created by xschem and CACE, never committed)
 ├── cace/
-│   ├── cc_<block>.yaml       CACE datasheets; limits = pre-layout design targets (spec margins)
+│   ├── cc_<block>.yaml       CACE datasheets; cc_ccia_top = specification, blocks = design targets
 │   ├── templates/            CACE testbench templates (CACE{name} placeholders)
 │   ├── scripts/              CACE post-processing (Monte Carlo 3 sigma, ripple dB, PGA step, drift, bandwidth)
 │   └── run_cace.sh           cace/run_cace.sh <block> pre | pre-p <param> | post | all
