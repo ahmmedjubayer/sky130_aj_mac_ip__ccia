@@ -1,5 +1,6 @@
 """CACE post-processing for the two-term offset: |mean| + 3 sigma (sigma at its 95 % upper bound) of the collated Monte Carlo offsets,
-front-end term (vos_cc, at CCP/CCN, input-referred) and PGA term (vos_pga, referred to the PGA input)."""
+front-end term (vos_cc, at CCP/CCN, input-referred), PGA term (vos_pga, referred to the PGA input) and the total
+input-referred offset at the pads (vos)."""
 import statistics
 
 
@@ -24,4 +25,5 @@ def _m3s(v):
 
 
 def postprocess(results, conditions):
-    return {"vos_3sigma": [_m3s(results["vos_cc"])], "pga_3sigma": [_m3s(results["vos_pga"])]}
+    return {"vos_3sigma": [_m3s(results["vos_cc"])], "pga_3sigma": [_m3s(results["vos_pga"])],
+            "tot_3sigma": [_m3s(results["vos"])]}

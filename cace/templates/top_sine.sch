@@ -238,7 +238,9 @@ meas tran vo_avg avg vo from=$t1 to=$tstop
 let a_out = 2*sqrt(is1*is1 + ic1*ic1)/CACE\{twin\}
 let a_fe = 2*sqrt(is2*is2 + ic2*ic2)/CACE\{twin\}
 * gain at fsig relative to the DC gain of the same run (DC input vd and sine amplitude adm, both divided by the PGA gain)
-let gdc_db = db(vo_avg/($vdx + 1e-15) + 1e-30)
+* abs(): with vd = 0 (cmrr, psrr) vo_avg is the output offset and can be negative; db() of a negative number fails and
+* the echo then writes 6 values instead of 8, shifting every column
+let gdc_db = db(abs(vo_avg/($vdx + 1e-15)) + 1e-30)
 let grel_db = db(a_out/(CACE\{adm\}/$gnom + 1e-15) + 1e-30) - gdc_db
 * common-mode and supply tones referred to the input through the nominal gain: 100 x PGA gain at the pads, 100 at the front-end output
 let cmrr_db = db(CACE\{acm\}/(a_out/(100*$gnom) + 1e-15) + 1e-30)

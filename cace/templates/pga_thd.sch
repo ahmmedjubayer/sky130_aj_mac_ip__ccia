@@ -6,16 +6,16 @@ S {}
 E {}
 T {pga_thd: PGA THD at +-1 V differential output} -1500 -1250 0 0 0.45 0.45 {}
 T {VD = 1 kHz sine of amplitude 1/G, so every code swings +-1 V differential; harmonics 2-7 over the last period.} -1500 -1170 0 0 0.3 0.3 {}
-C {devices/vsource.sym} -1400 -760 0 0 {name=VDDA value="\{vh\}" savecurrent=true}
+C {devices/vsource.sym} -1400 -760 0 0 {name=VDDA value="pwl(0 0 10u \{vh\})" savecurrent=true}
 C {devices/lab_pin.sym} -1400 -790 1 0 {name=l1 sig_type=std_logic lab=vdda}
 C {devices/gnd.sym} -1400 -730 0 0 {name=l-1400_-760 lab=GND}
 C {devices/vsource.sym} -930 -760 0 0 {name=VSSA value="0" savecurrent=true}
 C {devices/lab_pin.sym} -930 -790 1 0 {name=l2 sig_type=std_logic lab=vssa}
 C {devices/gnd.sym} -930 -730 0 0 {name=l-930_-760 lab=GND}
-C {devices/isource.sym} -460 -760 0 0 {name=IB value="\{ib\}"}
+C {devices/isource.sym} -460 -760 0 0 {name=IB value="pwl(0 0 10u \{ib\})"}
 C {devices/lab_pin.sym} -460 -790 1 0 {name=l3 sig_type=std_logic lab=vdda}
 C {devices/lab_pin.sym} -460 -730 3 0 {name=l4 sig_type=std_logic lab=ibias}
-C {devices/vsource.sym} 10 -760 0 0 {name=VCM value="\{vcm\}" savecurrent=true}
+C {devices/vsource.sym} 10 -760 0 0 {name=VCM value="pwl(0 0 10u \{vcm\})" savecurrent=true}
 C {devices/lab_pin.sym} 10 -790 1 0 {name=l5 sig_type=std_logic lab=vcm}
 C {devices/gnd.sym} 10 -730 0 0 {name=l10_-760 lab=GND}
 C {devices/vsource.sym} 480 -760 0 0 {name=VD value="dc 0 ac 1 sin(0 \{1/gsel\} 1k)" savecurrent=true}
@@ -92,7 +92,8 @@ C {devices/code_shown.sym} -1500 560.0 0 0 {name=SETUP only_toplevel=false value
 .param vcm=\{vh/2\} ib=CACE\{ib\} cl=CACE\{cl\}
 .param code=CACE\{code\}
 .param gsel=\{1*(code==0)+2*(code==1)+5*(code==2)+10*(code==3)\}
-.option seed=CACE\{seed=1\}"}
+.option seed=CACE\{seed=1\}
+.option reltol=1e-4"}
 C {devices/code_shown.sym} -1500 820.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save v(op) v(on)

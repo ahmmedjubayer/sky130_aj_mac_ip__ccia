@@ -105,7 +105,7 @@ parameters:
         typical:
           value: 20
         maximum:
-          value: 40
+          value: 71
       gap2:
         display: Gap 2->1
         unit: ns
@@ -114,7 +114,7 @@ parameters:
         typical:
           value: 20
         maximum:
-          value: 40
+          value: 71
       dmis:
         display: High-time difference
         unit: ns

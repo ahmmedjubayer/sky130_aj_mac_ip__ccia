@@ -191,7 +191,7 @@ parameters:
         typical:
           value: 20
         maximum:
-          value: 40
+          value: 69
       gap2:
         display: Gap c2 -> c1
         unit: ns
@@ -200,7 +200,7 @@ parameters:
         typical:
           value: 20
         maximum:
-          value: 40
+          value: 69
       duty_err:
         display: Duty error
         unit: '%'

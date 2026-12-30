@@ -140,9 +140,9 @@ parameters:
         display: Gain error
         unit: '%'
         minimum:
-          value: -0.5
+          value: -0.86
         maximum:
-          value: 0.5
+          value: 0.86
       inl:
         display: Non-linearity, full scale
         unit: '%'

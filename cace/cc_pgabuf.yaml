@@ -182,6 +182,90 @@ parameters:
         maximum: 30
         step: linear
         stepsize: 1
+  tot_offset_x1:
+    display: Total input-referred offset at the pads (derived, x1)
+    description: 'Approved row offset_mc (x1) (top level, DC servo off). The top-level Monte Carlo needs
+      30 seeds x 2 ms of full-chip simulation per gain, so the total is derived from the block Monte Carlo runs with the
+      top-level definitions of top_tran.sch: vos = vos_cc + vos_pga (1 + g) / (100 g). The PGA term is this run (same
+      definition as vos_pga); the front-end term is cc_fe offset_mc (its mean and 95 %-bound sigma, set in cace_tot_offset.py; same definition as vos_cc). The two
+      share no devices, so the means add and the sigmas add in quadrature; sigma at its 95 % upper bound. Code 0 = x1. Rerun cc_fe offset_mc and update FE_MEAN / FE_S95 in cace_tot_offset.py when the front end changes (for example post-layout).'
+    spec:
+      pga_3sigma:
+        display: PGA term, |mean| + 3σ
+        unit: mV
+        maximum:
+          value: 39
+      tot_3sigma:
+        display: Total input-referred offset, |mean| + 3σ
+        unit: µV
+        maximum:
+          value: 780
+    tool:
+      ngspice:
+        template: pgabuf_mc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vos
+        collate: seed
+        script: cace_tot_offset.py
+        script_variables:
+        - pga_3sigma
+        - tot_3sigma
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      code:
+        enumerate:
+        - 0
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
+  tot_offset_x10:
+    display: Total input-referred offset at the pads (derived, x10)
+    description: 'Approved row offset_mc_x10 (top level, DC servo off). The top-level Monte Carlo needs
+      30 seeds x 2 ms of full-chip simulation per gain, so the total is derived from the block Monte Carlo runs with the
+      top-level definitions of top_tran.sch: vos = vos_cc + vos_pga (1 + g) / (100 g). The PGA term is this run (same
+      definition as vos_pga); the front-end term is cc_fe offset_mc (its mean and 95 %-bound sigma, set in cace_tot_offset.py; same definition as vos_cc). The two
+      share no devices, so the means add and the sigmas add in quadrature; sigma at its 95 % upper bound. Code 3 = x10. Rerun cc_fe offset_mc and update FE_MEAN / FE_S95 in cace_tot_offset.py when the front end changes (for example post-layout).'
+    spec:
+      pga_3sigma:
+        display: PGA term, |mean| + 3σ
+        unit: mV
+        maximum:
+          value: 38
+      tot_3sigma:
+        display: Total input-referred offset, |mean| + 3σ
+        unit: µV
+        maximum:
+          value: 420
+    tool:
+      ngspice:
+        template: pgabuf_mc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vos
+        collate: seed
+        script: cace_tot_offset.py
+        script_variables:
+        - pga_3sigma
+        - tot_3sigma
+    conditions:
+      corner:
+        enumerate:
+        - tt_mm
+      code:
+        enumerate:
+        - 3
+      seed:
+        minimum: 1
+        maximum: 30
+        step: linear
+        stepsize: 1
   noise:
     display: Back-end noise referred to the CCIA input, x10 (code 3)
     description: 'Unchopped PGA + both buffers, .noise from the PGA input (differential) to the pads into 100 kohm

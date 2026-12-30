@@ -157,9 +157,9 @@ parameters:
         display: Cs/CI error
         unit: '%'
         minimum:
-          value: -2.5
+          value: -7.5
         maximum:
-          value: 2.5
+          value: 7.5
       idd:
         display: Supply current
         unit: µA

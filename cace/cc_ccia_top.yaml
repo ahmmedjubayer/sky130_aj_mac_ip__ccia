@@ -341,8 +341,8 @@ parameters:
         - 1
         - 2
         - 3
-  offset:
-    display: Input offset (two-term)
+  offset_x1:
+    display: Input offset (two-term), x1
     description: 'Proposal test 5: inputs shorted, dsl_en 0, chop_en 1, rrl_en 1, output averaged and referred to
       the input. Vos,RTI = Vos,FE + Vos,PGA x (1 + G)/(100 G): the front-end term (vos_cc, read at CCP/CCN) carries
       the proposal''s 20 uV; the unchopped PGA term is specified referred to the PGA input (vos_pga); the pad value
@@ -380,10 +380,12 @@ parameters:
         maximum:
           value: 39
       vos:
-        display: Input-referred offset at the pads (sum)
+        display: Total input-referred offset (front end + PGA term)
         unit: µV
+        minimum:
+          value: -780
         maximum:
-          value: any
+          value: 780
     tool:
       ngspice:
         template: top_tran.sch
@@ -423,31 +425,51 @@ parameters:
       g:
         enumerate:
         - 0
-        - 3
-  offset_mc:
-    display: Input offset, two-term (Monte Carlo)
-    description: tt_mm, 30 seeds, dsl_en 0, x1
+  offset_x10:
+    display: Input offset (two-term), x10
+    description: 'Proposal test 5: inputs shorted, dsl_en 0, chop_en 1, rrl_en 1, output averaged and referred to
+      the input. Vos,RTI = Vos,FE + Vos,PGA x (1 + G)/(100 G): the front-end term (vos_cc, read at CCP/CCN) carries
+      the proposal''s 20 uV; the unchopped PGA term is specified referred to the PGA input (vos_pga); the pad value
+      (vos) is their sum'
     spec:
+      drift_cc:
+        display: Front-end offset drift, box method -40 to 110 C
+        unit: nV/°C
+        maximum:
+          value: 18
+      drift_pga_x1:
+        display: PGA offset drift at the PGA input, x1 (box method)
+        unit: µV/°C
+        maximum:
+          value: 55
+      drift_pga_x10:
+        display: PGA offset drift at the PGA input, x10 (box method)
+        unit: µV/°C
+        maximum:
+          value: 58
       vos_cc:
-        display: Front-end term per seed
+        display: Input offset, front-end term
         unit: µV
-        maximum:
-          value: any
-      vos_pga:
-        display: PGA term per seed
-        unit: mV
-        maximum:
-          value: any
-      vos_3sigma:
-        display: Front-end term, |mean| + 3σ
-        unit: µV
+        minimum:
+          value: -26
+        typical:
+          value: 3
         maximum:
           value: 26
-      pga_3sigma:
-        display: PGA term, |mean| + 3σ
+      vos_pga:
+        display: PGA offset referred to the PGA input
         unit: mV
+        minimum:
+          value: -38
         maximum:
-          value: 39
+          value: 38
+      vos:
+        display: Total input-referred offset (front end + PGA term)
+        unit: µV
+        minimum:
+          value: -420
+        maximum:
+          value: 420
     tool:
       ngspice:
         template: top_tran.sch
@@ -464,23 +486,29 @@ parameters:
         - clkok
         - vos_cc
         - vos_pga
-        collate: seed
-        script: cace_mc_3sigma_2t.py
+        collate: temperature
+        script: cace_drift.py
         script_variables:
-        - vos_3sigma
-        - pga_3sigma
+        - drift_cc
+        - drift_pga_x1
+        - drift_pga_x10
     conditions:
       corner:
         enumerate:
-        - tt_mm
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
       vd:
         enumerate:
         - 0
-      seed:
-        minimum: 1
-        maximum: 30
-        step: linear
-        stepsize: 1
+      g:
+        enumerate:
+        - 3
   ripple:
     display: Ripple suppression
     description: Output ripple at fchop with rrl_en 0 and 1, OTA offset forced by ios; the script gives the ratio
@@ -587,32 +615,51 @@ parameters:
         - -40
         - 27
         - 110
-  noise:
-    display: Input-referred noise
-    description: Signal path CH1 to pads, choppers held in phase 1 (.noise); the chopped 0.1-10 Hz figure is the
-      white floor x sqrt(9.9)
+  noise_x10:
+    display: Input-referred noise, x10, IBIAS 5 µA
+    description: 'Approved method: front end = whole chip at x10, choppers held (.noise), white floor at fwhite; back end = PGA + buffers on their own bench at the correct common mode, /100; total = sqrt(FE^2 + back end^2), chopped FE 0.1-10 Hz = white floor x sqrt(9.9). dsl_en 0. Limits: approved rows 2-4 (x10).'
     spec:
-      vn_white:
-        display: White floor at fwhite
+      vn_10:
+        display: Input noise density, 10 Hz-1 kHz (worst point, 10 Hz)
         unit: nV/√Hz
         typical:
           value: 40
         maximum:
           value: 63
-      vn_lf_chop:
-        display: 0.1-10 Hz rms, chopped (estimate)
+      vn_1:
+        display: Input noise density at 1 Hz
+        unit: nV/√Hz
+        maximum:
+          value: 95
+      vn_lf:
+        display: Integrated input noise 0.1-10 Hz, chopped
         unit: µV
         typical:
           value: 0.13
         maximum:
-          value: any
-      vn_1k:
-        display: 1 kHz, unchopped
+          value: 0.28
+      vn_white:
+        display: White floor (FE at fwhite + back end at 1 kHz)
         unit: nV/√Hz
         maximum:
           value: any
+      fe_white:
+        display: Front-end white floor (x10 bench)
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_1:
+        display: Back end at 1 Hz, CCIA-input referred
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_lf:
+        display: Back end 0.1-10 Hz, CCIA-input referred
+        unit: µV
+        maximum:
+          value: any
       vn_lf_unchop:
-        display: 0.1-10 Hz rms, unchopped
+        display: 0.1-10 Hz, choppers held (unchopped)
         unit: µV
         maximum:
           value: any
@@ -622,10 +669,89 @@ parameters:
         format: ascii
         suffix: .data
         variables:
-        - vn_white
-        - vn_1k
         - vn_10
-        - vn_lf_chop
+        - vn_1
+        - vn_lf
+        - vn_white
+        - fe_white
+        - rti_1
+        - rti_lf
+        - vn_lf_unchop
+        - idda
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      g:
+        enumerate:
+        - 3
+      ib:
+        enumerate:
+        - 5.0e-06
+  noise_x1:
+    display: Input-referred noise, x1, IBIAS 5 µA
+    description: 'Approved method: front end = whole chip at x10, choppers held (.noise), white floor at fwhite; back end = PGA + buffers on their own bench at the correct common mode, /100; total = sqrt(FE^2 + back end^2), chopped FE 0.1-10 Hz = white floor x sqrt(9.9). dsl_en 0. Limit: approved row 2 (x1).'
+    spec:
+      vn_10:
+        display: Input noise density, 10 Hz-1 kHz (worst point, 10 Hz)
+        unit: nV/√Hz
+        maximum:
+          value: any
+      vn_1:
+        display: Input noise density at 1 Hz
+        unit: nV/√Hz
+        maximum:
+          value: any
+      vn_lf:
+        display: Integrated input noise 0.1-10 Hz, chopped
+        unit: µV
+        maximum:
+          value: 0.73
+      vn_white:
+        display: White floor (FE at fwhite + back end at 1 kHz)
+        unit: nV/√Hz
+        maximum:
+          value: any
+      fe_white:
+        display: Front-end white floor (x10 bench)
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_1:
+        display: Back end at 1 Hz, CCIA-input referred
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_lf:
+        display: Back end 0.1-10 Hz, CCIA-input referred
+        unit: µV
+        maximum:
+          value: any
+      vn_lf_unchop:
+        display: 0.1-10 Hz, choppers held (unchopped)
+        unit: µV
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: top_noise.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vn_10
+        - vn_1
+        - vn_lf
+        - vn_white
+        - fe_white
+        - rti_1
+        - rti_lf
         - vn_lf_unchop
         - idda
     conditions:
@@ -642,39 +768,68 @@ parameters:
       g:
         enumerate:
         - 0
-        - 3
       ib:
         enumerate:
-        - 4.0e-06
         - 5.0e-06
-        - 6.0e-06
-  hpf:
-    display: DC-servo high-pass corner
-    description: 'Step response, hpf_sel 10 and 11 (2.5 and 10 Hz): f_HP within 0.5x to 2x of nominal'
+  noise_ib4_x10:
+    display: Input-referred noise, x10, IBIAS 4 µA
+    description: 'Approved method: front end = whole chip at x10, choppers held (.noise), white floor at fwhite; back end = PGA + buffers on their own bench at the correct common mode, /100; total = sqrt(FE^2 + back end^2), chopped FE 0.1-10 Hz = white floor x sqrt(9.9). dsl_en 0. Limits at IBIAS 4 µA (approved note).'
     spec:
-      fhp:
-        display: f_HP
-        unit: Hz
+      vn_10:
+        display: Input noise density, 10 Hz-1 kHz (worst point, 10 Hz)
+        unit: nV/√Hz
+        maximum:
+          value: 72
+      vn_1:
+        display: Input noise density at 1 Hz
+        unit: nV/√Hz
+        maximum:
+          value: 105
+      vn_lf:
+        display: Integrated input noise 0.1-10 Hz, chopped
+        unit: µV
         maximum:
           value: any
-      fhp_ratio:
-        display: f_HP / nominal
-        minimum:
-          value: 0.5
-        typical:
-          value: 1
+      vn_white:
+        display: White floor (FE at fwhite + back end at 1 kHz)
+        unit: nV/√Hz
         maximum:
-          value: 2
+          value: any
+      fe_white:
+        display: Front-end white floor (x10 bench)
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_1:
+        display: Back end at 1 Hz, CCIA-input referred
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_lf:
+        display: Back end 0.1-10 Hz, CCIA-input referred
+        unit: µV
+        maximum:
+          value: any
+      vn_lf_unchop:
+        display: 0.1-10 Hz, choppers held (unchopped)
+        unit: µV
+        maximum:
+          value: any
     tool:
       ngspice:
-        template: top_hpf.sch
+        template: top_noise.sch
         format: ascii
         suffix: .data
         variables:
-        - fhp
-        - fhp_ratio
-        - va
-        - vb
+        - vn_10
+        - vn_1
+        - vn_lf
+        - vn_white
+        - fe_white
+        - rti_1
+        - rti_lf
+        - vn_lf_unchop
+        - idda
     conditions:
       corner:
         enumerate:
@@ -683,50 +838,91 @@ parameters:
         - ff
       temperature:
         enumerate:
+        - -40
         - 27
-      hs:
+        - 110
+      g:
         enumerate:
-        - 2
         - 3
-  hpf_slow:
-    display: DC-servo high-pass corner, slow codes
-    description: 'hpf_sel 00 and 01 (0.16, 0.62 Hz): runs of 0.5 to 1 s simulated time, run overnight with pre-p
-      hpf_slow'
+      ib:
+        enumerate:
+        - 4.0e-06
+  noise_ib4_x1:
+    display: Input-referred noise, x1, IBIAS 4 µA
+    description: 'Approved method: front end = whole chip at x10, choppers held (.noise), white floor at fwhite; back end = PGA + buffers on their own bench at the correct common mode, /100; total = sqrt(FE^2 + back end^2), chopped FE 0.1-10 Hz = white floor x sqrt(9.9). dsl_en 0. Limit at IBIAS 4 µA (approved note).'
     spec:
-      fhp:
-        display: f_HP
-        unit: Hz
+      vn_10:
+        display: Input noise density, 10 Hz-1 kHz (worst point, 10 Hz)
+        unit: nV/√Hz
         maximum:
           value: any
-      fhp_ratio:
-        display: f_HP / nominal
-        minimum:
-          value: 0.5
-        typical:
-          value: 1
+      vn_1:
+        display: Input noise density at 1 Hz
+        unit: nV/√Hz
         maximum:
-          value: 2
+          value: any
+      vn_lf:
+        display: Integrated input noise 0.1-10 Hz, chopped
+        unit: µV
+        maximum:
+          value: 0.78
+      vn_white:
+        display: White floor (FE at fwhite + back end at 1 kHz)
+        unit: nV/√Hz
+        maximum:
+          value: any
+      fe_white:
+        display: Front-end white floor (x10 bench)
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_1:
+        display: Back end at 1 Hz, CCIA-input referred
+        unit: nV/√Hz
+        maximum:
+          value: any
+      rti_lf:
+        display: Back end 0.1-10 Hz, CCIA-input referred
+        unit: µV
+        maximum:
+          value: any
+      vn_lf_unchop:
+        display: 0.1-10 Hz, choppers held (unchopped)
+        unit: µV
+        maximum:
+          value: any
     tool:
       ngspice:
-        template: top_hpf.sch
+        template: top_noise.sch
         format: ascii
         suffix: .data
         variables:
-        - fhp
-        - fhp_ratio
-        - va
-        - vb
+        - vn_10
+        - vn_1
+        - vn_lf
+        - vn_white
+        - fe_white
+        - rti_1
+        - rti_lf
+        - vn_lf_unchop
+        - idda
     conditions:
       corner:
         enumerate:
         - tt
+        - ss
+        - ff
       temperature:
         enumerate:
+        - -40
         - 27
-      hs:
+        - 110
+      g:
         enumerate:
         - 0
-        - 1
+      ib:
+        enumerate:
+        - 4.0e-06
   clocks:
     display: Clock monitor and clk_ok
     description: chop_mon frequency per fchop_sel
@@ -851,9 +1047,14 @@ parameters:
         - tt
         - ss
         - ff
+        - ff_hh
       temperature:
         enumerate:
+        - -40
         - 27
+      fs:
+        enumerate:
+        - 2
       vd:
         enumerate:
         - 0.01

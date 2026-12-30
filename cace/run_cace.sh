@@ -21,7 +21,7 @@ set -e
 cd "$(dirname "$0")/.."
 
 CELLS="cc_bias cc_ota_cc cc_fe cc_clkgen cc_nonovl cc_lvlshift cc_clkdet cc_rrl cc_dsl cc_pga cc_buf cc_vcm \
-cc_amon cc_vtest cc_flags cc_ctrl cc_chopper cc_pgabuf cc_ccia_top"
+cc_amon cc_vtest cc_flags cc_ctrl cc_chopper cc_pgabuf cc_ota2 cc_dsl_hpf cc_pgabuf_band cc_ccia_top"
 LAYOUT_CHECKS="magic_area klayout_drc klayout_lvs"
 
 usage() { sed -n '2,20p' "$0"; exit 1; }

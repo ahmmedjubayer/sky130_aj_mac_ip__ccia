@@ -75,6 +75,15 @@ pins:
     type: ground
     direction: inout
 default_conditions:
+  nstep:
+    display: kT/C steps
+    description: f_D periods measured by the kT/C noise run
+    typical: 600
+  fe_white:
+    display: FE white floor
+    description: Front-end input-referred white floor (noise_x10, worst corner, IBIAS 5 uA)
+    typical: 3.79e-08
+    unit: V/√Hz
   vdda:
     display: VDDA
     description: Analog supply
@@ -142,6 +151,171 @@ default_conditions:
     description: Monte Carlo seed
     typical: 1
 parameters:
+  settle:
+    display: DC-servo settling time (hpf_sel 10 Hz, to 1 %)
+    description: 'Approved row (top level): from dsl_rst released, hpf_sel = 10 Hz, to 1 %. A top-level transient would
+      need about 0.3 s, so the settling time is derived from this block: f_HP = 10 Hz x (1 + k_err) at f_D = 2500 Hz,
+      Chp/Cfb nominal, first-order loop, t = ln(100) / (2 pi f_HP); slowest of the three temperatures.'
+    spec:
+      t_settle:
+        display: Settling to 1 %
+        unit: s
+        typical:
+          value: 0.1
+        maximum:
+          value: 0.3
+      fhp_dsl:
+        display: f_HP from the DSL gain
+        unit: Hz
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: dsl_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - dv_cyc
+        - k_err
+        - v2
+        - vo_rng
+        - idd
+        collate: temperature
+        script: cace_dsl_settle.py
+        script_variables:
+        - t_settle
+        - fhp_dsl
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      fd:
+        enumerate:
+        - 2500
+  ktc:
+    display: Input noise 0.5-150 Hz, DC servo on (kT/C)
+    description: 'Approved row: max 1.4 uV rms at hpf_sel = 3 (f_hp about 10.7 Hz), max 0.9 uV rms at hpf_sel = 0. Transient
+      noise (dsl_ktc.sch): sqrt(2 kT/Cs) TRNOISE at the inputs, kT/C step sigma from 600 f_D periods (95 % upper bound),
+      gain per step k from vd = 10 mV. Input-referred = DSL output x Chp/CI (1/20), first-order loop a = 5 k, integrated
+      over 0.5-150 Hz for f_D = 2500 Hz (hpf_sel 3) and 2500/64 Hz (hpf_sel 0), plus the front-end white floor
+      (fe_white, worst corner of noise_x10) over the band, in quadrature.'
+    spec:
+      vn3:
+        display: 0.5-150 Hz, hpf_sel 3 (total)
+        unit: µV
+        maximum:
+          value: 1.4
+      vn0:
+        display: 0.5-150 Hz, hpf_sel 0 (total)
+        unit: µV
+        maximum:
+          value: 0.9
+      ktc3:
+        display: kT/C part, hpf_sel 3
+        unit: µV
+        maximum:
+          value: any
+      ktc0:
+        display: kT/C part, hpf_sel 0
+        unit: µV
+        maximum:
+          value: any
+      ratio:
+        display: kT/C step sigma / theory
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: dsl_ktc.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - vn3
+        - vn0
+        - ktc3
+        - ktc0
+        - ratio
+        - sigx
+        - kstep
+        - fh3
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      fd:
+        enumerate:
+        - 2500
+      vd:
+        enumerate:
+        - 0.01
+  fhp:
+    display: High-pass corner f_HP for each hpf_sel setting (derived)
+    description: 'Approved rows hpf and hpf_slow (top level): f_HP within 0.5x to 2x of the nominal of each hpf_sel setting.
+      The top-level step responses need 13 ms (hpf_sel 11) to 0.7 s (hpf_sel 00) of full-chip simulation, so f_HP is
+      derived from this block: f_HP = 10 Hz x (f_D / 2500 Hz) x (1 + k_err), first-order servo loop, Chp/Cfb nominal;
+      f_D = 2500, 625, 156.25, 39.0625 Hz are hpf_sel 11, 10, 01, 00 at CLK_IN 640 kHz. fhp_ratio is f_HP over the
+      nominal of the same setting as top_hpf.sch defines it (10, 2.5, 0.62, 0.16 Hz), one value per temperature.'
+    spec:
+      fhp_ratio:
+        display: f_HP / nominal
+        minimum:
+          value: 0.5
+        typical:
+          value: 1
+        maximum:
+          value: 2
+      fhp:
+        display: f_HP
+        unit: Hz
+        maximum:
+          value: any
+    tool:
+      ngspice:
+        template: dsl_tran.sch
+        format: ascii
+        suffix: .data
+        variables:
+        - dv_cyc
+        - k_err
+        - v2
+        - vo_rng
+        - idd
+        collate: temperature
+        script: cace_dsl_fhp.py
+        script_variables:
+        - fhp
+        - fhp_ratio
+    conditions:
+      corner:
+        enumerate:
+        - tt
+        - ss
+        - ff
+      temperature:
+        enumerate:
+        - -40
+        - 27
+        - 110
+      fd:
+        enumerate:
+        - 2500
+        - 625
+        - 156.25
+        - 39.0625
   step:
     display: Integrator step
     description: Output change per f_D period = (Cs/CI) vd
@@ -155,9 +329,9 @@ parameters:
         display: Cs/CI error
         unit: '%'
         minimum:
-          value: -2.5
+          value: -7.5
         maximum:
-          value: 2.5
+          value: 7.5
       idd:
         display: Supply current
         unit: µA

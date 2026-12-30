@@ -6,9 +6,10 @@ S {}
 E {}
 T {tb_top_noise: input-referred noise of the whole signal path, CH1 to the pads} -1500 -1250 0 0 0.45 0.45 {}
 T {ngspice has no periodic-noise analysis, so this is a .noise run with the choppers held still (CLK_IN = 0, chop_en = 0
-keeps phase 1). Above the unchopped 1/f corner the white floor is the floor chopping keeps; the chopped 0.1-10 Hz noise
-is that floor x sqrt(9.9). DSL held in reset and RRL off (their switched integrators have no DC operating point when the
-clocks stop).} -1500 -1170 0 0 0.3 0.3 {}
+keeps phase 1). Operating points by optran (20 us supply ramp). Front end: the whole chip at x10 (PGA bits forced to code 3), white floor at fwhite = the chopped floor
+(conservative, Enz and Temes 1996). Back end: cc_pga + both cc_buf as a second circuit (written and sourced by the control
+script) at gain code g and the correct common mode, referred to the CCIA input (/100). Totals = sqrt(FE^2 + back end^2); chopped FE 0.1-10 Hz =
+white floor x sqrt(9.9). DSL held in reset and RRL off (no DC operating point with the clocks stopped).} -1500 -1170 0 0 0.3 0.3 {}
 C {devices/vsource.sym} -1400 -760 0 0 {name=VDDA value="\{vh\}" savecurrent=true}
 C {devices/lab_pin.sym} -1400 -790 1 0 {name=l1 sig_type=std_logic lab=vdda}
 C {devices/gnd.sym} -1400 -730 0 0 {name=l-1400_-760 lab=GND}
@@ -54,10 +55,10 @@ C {devices/gnd.sym} -930 30 0 0 {name=l-930_0 lab=GND}
 C {devices/vsource.sym} -460 0 0 0 {name=VDR value="\{vl\}" savecurrent=true}
 C {devices/lab_pin.sym} -460 -30 1 0 {name=l16 sig_type=std_logic lab=dsl_rst}
 C {devices/gnd.sym} -460 30 0 0 {name=l-460_0 lab=GND}
-C {devices/vsource.sym} 10 0 0 0 {name=VPG1 value="\{vl*(g>=2)\}" savecurrent=true}
+C {devices/vsource.sym} 10 0 0 0 {name=VPG1 value="\{vl\}" savecurrent=true}
 C {devices/lab_pin.sym} 10 -30 1 0 {name=l17 sig_type=std_logic lab=pga_gain1}
 C {devices/gnd.sym} 10 30 0 0 {name=l10_0 lab=GND}
-C {devices/vsource.sym} 480 0 0 0 {name=VPG0 value="\{vl*((g==1)+(g==3))\}" savecurrent=true}
+C {devices/vsource.sym} 480 0 0 0 {name=VPG0 value="\{vl\}" savecurrent=true}
 C {devices/lab_pin.sym} 480 -30 1 0 {name=l18 sig_type=std_logic lab=pga_gain0}
 C {devices/gnd.sym} 480 30 0 0 {name=l480_0 lab=GND}
 C {devices/vsource.sym} 950 0 0 0 {name=VHS1 value="\{vl*(hs>=2)\}" savecurrent=true}
@@ -202,20 +203,102 @@ save all
 set num_threads=CACE\{jobs\}
 let fw = CACE\{fwhite\}
 set fw = $&fw
+* transient operating point with a 20 us supply ramp: the static op lands in a wrong state (CM about 0.7 V) or fails
+* at x10; optran is used for every operating point of the front-end circuit, including each .noise
+optran 1 0 0 10n 100u 20u
 op
 let idda = -i(vdda) - CACE\{ib\}
+set idda = $&idda
+* 1. front end: whole chip at x10, input-referred at the pads (the back end adds < 1/1000 of its noise here)
 noise v(ana0,ana1) vip dec 20 0.1 10
+let lfu = inoise_total
+set lfu = $&lfu
 noise v(ana0,ana1) vip dec 20 1 1Meg
-setplot noise3
-let k_vn_10 = floor(log10((10)/frequency[0])/log10(frequency[1]/frequency[0]) + 0.5)
-let vn_10 = inoise_spectrum[k_vn_10]
-let k_vn_1k = floor(log10((1e3)/frequency[0])/log10(frequency[1]/frequency[0]) + 0.5)
-let vn_1k = inoise_spectrum[k_vn_1k]
-let k_vn_white = floor(log10(($fw)/frequency[0])/log10(frequency[1]/frequency[0]) + 0.5)
-let vn_white = inoise_spectrum[k_vn_white]
-let vn_lf_chop = vn_white*sqrt(9.9)
-let vn_lf_unchop = noise2.inoise_total
-let idda = op1.idda
-echo $&vn_white $&vn_1k $&vn_10 $&vn_lf_chop $&vn_lf_unchop $&idda > CACE\{filename\}_CACE\{N\}.data
+setplot previous
+let k = floor(log10(($fw)/frequency[0])/log10(frequency[1]/frequency[0]) + 0.5)
+let few = inoise_spectrum[k]
+set few = $&few
+* 2. back end (cc_pga + both cc_buf from the DUT netlist, wired as cc_pgabuf) as a circuit of its own, written here
+*    and loaded with source: gain code g, bias ib/2 per branch (cc_bias at ib_trim 0), common mode VDDA/2, pads into
+*    100 kohm || 30 pF. Referred to the PGA input, then /100 to the CCIA input.
+let vh = CACE\{vdda\}
+let gg = CACE\{g\}
+let ibh = CACE\{ib\}/2
+let vcm = vh/2
+let e0 = vh*(gg eq 0)
+let e1 = vh*(gg eq 1)
+let e2 = vh*(gg eq 2)
+let e3 = vh*(gg eq 3)
+let e0b = vh - e0
+let e1b = vh - e1
+let e2b = vh - e2
+let e3b = vh - e3
+set be = CACE\{filename\}_CACE\{N\}_backend.cir
+echo backend bench > $be
+echo .lib CACE\{PDK_ROOT\}/CACE\{PDK\}/libs.tech/combined/sky130.lib.spice CACE\{corner\} >> $be
+echo .include CACE\{PDK_ROOT\}/CACE\{PDK\}/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice >> $be
+echo .include CACE\{DUT_path\} >> $be
+echo .temp CACE\{temperature\} >> $be
+echo VB_DD b_vdd 0 $&vh >> $be
+echo VB_CM b_vcm 0 $&vcm >> $be
+echo VB_D b_vd 0 dc 0 ac 1 >> $be
+echo EB_P b_ip b_vcm b_vd 0 0.5 >> $be
+echo EB_N b_in b_vcm b_vd 0 -0.5 >> $be
+echo IB_P b_vdd b_ibp $&ibh >> $be
+echo IB_1 b_vdd b_ib1 $&ibh >> $be
+echo IB_2 b_vdd b_ib2 $&ibh >> $be
+echo VB_EN b_en 0 $&vh >> $be
+echo VB_ENB b_enb 0 0 >> $be
+echo VB_E0 b_e0 0 $&e0 >> $be
+echo VB_E1 b_e1 0 $&e1 >> $be
+echo VB_E2 b_e2 0 $&e2 >> $be
+echo VB_E3 b_e3 0 $&e3 >> $be
+echo VB_E0B b_e0b 0 $&e0b >> $be
+echo VB_E1B b_e1b 0 $&e1b >> $be
+echo VB_E2B b_e2b 0 $&e2b >> $be
+echo VB_E3B b_e3b 0 $&e3b >> $be
+echo XB_PGA b_ip b_in b_op b_on b_ibp b_vdd b_vcm b_e0 b_e1 b_e2 b_e3 b_e0b b_e1b b_e2b b_e3b 0 cc_pga >> $be
+echo XB_BP b_op b_en b_enb b_outp b_ib1 b_vdd 0 cc_buf >> $be
+echo XB_BN b_on b_en b_enb b_outn b_ib2 b_vdd 0 cc_buf >> $be
+echo CB_LP b_outp 0 30p >> $be
+echo RB_LP b_outp 0 100k >> $be
+echo CB_LN b_outn 0 30p >> $be
+echo RB_LN b_outn 0 100k >> $be
+echo .end >> $be
+remcirc
+source $be
+* the back-end circuit converges with the plain op (checked standalone): optran off again
+optran 0 0 0 10n 100u 20u
+option sparse
+save all
+op
+noise v(b_outp,b_outn) vb_d dec 20 0.1 10
+let blf = inoise_total
+set blf = $&blf
+noise v(b_outp,b_outn) vb_d dec 20 0.1 100k
+setplot previous
+let ks = log10(frequency[1]/frequency[0])
+let k = floor(log10(1/frequency[0])/ks + 0.5)
+let b1 = inoise_spectrum[k]
+set b1 = $&b1
+let k = floor(log10(10/frequency[0])/ks + 0.5)
+let b10 = inoise_spectrum[k]
+set b10 = $&b10
+let k = floor(log10(1000/frequency[0])/ks + 0.5)
+let b1k = inoise_spectrum[k]
+set b1k = $&b1k
+* 3. totals: sqrt(FE^2 + back end^2); vn_10 is the worst point of the 10 Hz - 1 kHz density row
+let fe_white = $few
+let rti_1 = $b1/100
+let rti_10 = $b10/100
+let rti_1k = $b1k/100
+let rti_lf = $blf/100
+let vn_white = sqrt(fe_white^2 + rti_1k^2)
+let vn_10 = sqrt(fe_white^2 + rti_10^2)
+let vn_1 = sqrt(fe_white^2 + rti_1^2)
+let vn_lf = sqrt(9.9*fe_white^2 + rti_lf^2)
+let vn_lf_unchop = $lfu
+let idda = $idda
+echo $&vn_10 $&vn_1 $&vn_lf $&vn_white $&fe_white $&rti_1 $&rti_lf $&vn_lf_unchop $&idda > CACE\{filename\}_CACE\{N\}.data
 quit
 .endc"}

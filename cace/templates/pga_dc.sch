@@ -7,16 +7,16 @@ E {}
 T {tb_pga_dc: PGA gain per code, gain error, linearity over +-1 V out, output CM} -1500 -1250 0 0 0.45 0.45 {}
 T {VD is the differential input; EP and EN split it around VCM (ip = VCM + VD/2, in = VCM - VD/2). code selects x1, x2, x5,
 x10 (e0..e3). The sweep covers +-1 V differential at the output.} -1500 -1170 0 0 0.3 0.3 {}
-C {devices/vsource.sym} -1400 -760 0 0 {name=VDDA value="\{vh\}" savecurrent=true}
+C {devices/vsource.sym} -1400 -760 0 0 {name=VDDA value="pwl(0 0 10u \{vh\})" savecurrent=true}
 C {devices/lab_pin.sym} -1400 -790 1 0 {name=l1 sig_type=std_logic lab=vdda}
 C {devices/gnd.sym} -1400 -730 0 0 {name=l-1400_-760 lab=GND}
 C {devices/vsource.sym} -930 -760 0 0 {name=VSSA value="0" savecurrent=true}
 C {devices/lab_pin.sym} -930 -790 1 0 {name=l2 sig_type=std_logic lab=vssa}
 C {devices/gnd.sym} -930 -730 0 0 {name=l-930_-760 lab=GND}
-C {devices/isource.sym} -460 -760 0 0 {name=IB value="\{ib\}"}
+C {devices/isource.sym} -460 -760 0 0 {name=IB value="pwl(0 0 10u \{ib\})"}
 C {devices/lab_pin.sym} -460 -790 1 0 {name=l3 sig_type=std_logic lab=vdda}
 C {devices/lab_pin.sym} -460 -730 3 0 {name=l4 sig_type=std_logic lab=ibias}
-C {devices/vsource.sym} 10 -760 0 0 {name=VCM value="\{vcm\}" savecurrent=true}
+C {devices/vsource.sym} 10 -760 0 0 {name=VCM value="pwl(0 0 10u \{vcm\})" savecurrent=true}
 C {devices/lab_pin.sym} 10 -790 1 0 {name=l5 sig_type=std_logic lab=vcm}
 C {devices/gnd.sym} 10 -730 0 0 {name=l10_-760 lab=GND}
 C {devices/vsource.sym} 480 -760 0 0 {name=VD value="dc 0 ac 1 pwl(0 0 100u 0 600u \{-1/(1+(code==1)+4*(code==2)+9*(code==3))\} 5.6m \{1/(1+(code==1)+4*(code==2)+9*(code==3))\})" savecurrent=true}
@@ -92,7 +92,8 @@ C {devices/code_shown.sym} -1500 560.0 0 0 {name=SETUP only_toplevel=false value
 .param vh=CACE\{vdda\} vl=CACE\{vddd\} vref=CACE\{vref\}
 .param vcm=\{vh/2\} ib=CACE\{ib\} cl=CACE\{cl\}
 .param code=CACE\{code\}
-.option seed=CACE\{seed=1\}"}
+.option seed=CACE\{seed=1\}
+.option reltol=1e-4"}
 C {devices/code_shown.sym} -1500 820.0 0 0 {name=CONTROL only_toplevel=false value=".control
 set num_threads=CACE\{jobs\}
 save i(vdda) v(on) v(op) v(vdn)
