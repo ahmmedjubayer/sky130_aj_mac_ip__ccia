@@ -167,10 +167,10 @@ mult=10
 body=vss
 spiceprefix=X
 }
-C {cc_ccz.sym} 5490 -4730 3 0 {name=CC1 W=7 L=7 MF=128 RL=9.5 spiceprefix=X}
+C {cc_ccz.sym} 5490 -4730 3 0 {name=CC1 W=7 L=7 MF=128 RL=9.5 body=vss spiceprefix=X}
 C {devices/lab_pin.sym} 5460 -4020 0 1 {name=l36 sig_type=std_logic lab=ibias}
 C {devices/lab_pin.sym} 5360 -4470 0 0 {name=l37 sig_type=std_logic lab=outp}
-C {cc_ccz.sym} 6850 -4730 1 0 {name=CC2 W=7 L=7 MF=128 RL=9.5 spiceprefix=X}
+C {cc_ccz.sym} 6850 -4730 1 0 {name=CC2 W=7 L=7 MF=128 RL=9.5 body=vss spiceprefix=X}
 C {devices/lab_pin.sym} 6980 -4470 0 1 {name=l39 sig_type=std_logic lab=outn}
 C {stk/stk_p5_4d.sym} 7180 -5220 0 0 {name=MRT
 W=2

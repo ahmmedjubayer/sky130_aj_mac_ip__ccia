@@ -171,7 +171,7 @@ mult=10
 body=vss
 spiceprefix=X
 }
-C {cc_ccz.sym} 270 640 3 0 {name=CC1 W=7 L=7 MF=54 RL=5.5 spiceprefix=X}
+C {cc_ccz.sym} 270 640 3 0 {name=CC1 W=7 L=7 MF=54 RL=5.5 body=vss spiceprefix=X}
 C {devices/lab_pin.sym} 240 1150 0 1 {name=l24 sig_type=std_logic lab=ibias}
 C {devices/lab_pin.sym} 140 900 0 0 {name=l25 sig_type=std_logic lab=outp}
 C {stk/stk_p5_2d.sym} 1680 470 0 0 {name=M8
@@ -188,7 +188,7 @@ mult=10
 body=vss
 spiceprefix=X
 }
-C {cc_ccz.sym} 1630 640 1 0 {name=CC2 W=7 L=7 MF=54 RL=5.5 spiceprefix=X}
+C {cc_ccz.sym} 1630 640 1 0 {name=CC2 W=7 L=7 MF=54 RL=5.5 body=vss spiceprefix=X}
 C {devices/lab_pin.sym} 1660 1150 0 0 {name=l26 sig_type=std_logic lab=ibias}
 C {devices/lab_pin.sym} 1760 900 0 1 {name=l27 sig_type=std_logic lab=outn}
 C {cc_otabias.sym} -270 780 0 0 {name=xbias}

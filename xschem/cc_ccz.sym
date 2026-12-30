@@ -1,9 +1,10 @@
 v {xschem version=3.4.5 file_version=1.2}
 G {}
 K {type=subcircuit
-format="@spiceprefix@name @pinlist @symname CW=@W CL=@L CM=@MF RL=@RL"
-lvs_format="@spiceprefix@name @pinlist @symname CW=@W CL=@L CM=@MF RL=@RL"
-template="name=CC1 W=7 L=7 MF=1 RL=5.5 CW=7 CL=7 CM=1 spiceprefix=X"
+format="@spiceprefix@name @pinlist @body @symname CW=@W CL=@L CM=@MF RL=@RL"
+lvs_format="@spiceprefix@name @pinlist @body @symname CW=@W CL=@L CM=@MF RL=@RL"
+template="name=CC1 W=7 L=7 MF=1 RL=5.5 CW=7 CL=7 CM=1 body=vss spiceprefix=X"
+extra="body"
 }
 V {}
 S {}

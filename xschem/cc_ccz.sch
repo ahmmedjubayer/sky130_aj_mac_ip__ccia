@@ -14,4 +14,4 @@ C {devices/iopin.sym} 0 -100 0 0 {name=p1 lab=c0}
 C {devices/iopin.sym} 0 100 0 0 {name=p2 lab=c1}
 C {sky130_fd_pr/cap_mim_m3_1.sym} 0 -40 0 0 {name=C1 model=cap_mim_m3_1 W=\{CW\} L=\{CL\} MF=\{CM\} spiceprefix=X}
 C {sky130_fd_pr/res_high_po_0p35.sym} 0 40 0 0 {name=RZ L=\{RL\} model=res_high_po_0p35 spiceprefix=X mult=1}
-C {devices/lab_pin.sym} -20 40 0 0 {name=l1 lab=GND}
+C {devices/lab_pin.sym} -20 40 0 0 {name=l1 lab=body}
