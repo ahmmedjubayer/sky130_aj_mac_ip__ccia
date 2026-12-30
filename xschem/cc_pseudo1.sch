@@ -7,7 +7,7 @@ F {}
 E {}
 T {cc_pseudo1: pseudo-resistor, one PMOS (L = 3 um stack) per side, back to back} 780 -830 0 0 0.45 0.45 {}
 T {Used on the FE OTA inputs (ga, gb). One device per side so a large start-up kick} 780 -790 0 0 0.3 0.3 {}
-T {puts the full voltage on one gate-source and the node recovers in microseconds.} 780 -760 0 0 0.3 0.3 {}
+T {puts the full voltage on one gate-source. The node returns to VREF only very slowly.} 780 -760 0 0 0.3 0.3 {}
 T {1 x L = 3 um per side} 880 -380 0 0 0.25 0.25 {}
 N 920 -580 940 -580 {lab=m}
 N 980 -680 980 -610 {lab=a}
