@@ -21,8 +21,9 @@ mis-simulated the clock divider.
 
 Known limitations: the flag comparators have no hysteresis (debounce in firmware); in power-down the clock
 detector still runs from CLK_IN and draws VDDD current; at power-up the input common mode must be between 0 V and
-VDDA/2, and it may rise by at most 0.5 V afterwards, because the OTA input nodes follow it and return to VREF only
-very slowly.
+VDDA/2, and it may change by at most 0.5 V (up or down) afterwards, because the OTA input nodes follow it and return
+to VREF only very slowly; the high-pass corner scales with CLK_IN, and its limits (0.5x to 2x the setting) are for
+CLK_IN = 640 kHz.
 
 Top-level verification status (30 December 2026). One 2 ms top-level transient takes several hours
 and a full set of corners hundreds of hours, so some sweeps are not complete:
@@ -37,7 +38,7 @@ and a full set of corners hundreds of hours, so some sweeps are not complete:
 | Gain, offset, supply, ripple, bandwidth, CMRR | full sweeps with the current templates not complete |
 | DC offset tolerance | tt, 27 °C only |
 | VREF and VDDD limits, IBIAS 6 µA | not swept at top level |
-| Input common mode | swept on the front-end block only |
+| Input common mode, IBIAS 6 µA supply current | checked on the blocks only |
 | DC-servo settling, 0.5-150 Hz noise, high-pass corner, offset Monte Carlo | derived from block-level runs |
 
 ## Folder map

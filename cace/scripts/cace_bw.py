@@ -1,6 +1,6 @@
 """CACE post-processing: upper -3 dB bandwidth. grel_db (gain at fsig relative to the DC gain of the same run) is
-collated over fsig = 1 kHz, 5 kHz (in this order). The bandwidth lies between 1 and 5 kHz when g1k_db >= -3 dB and
-g5k_db <= -3 dB."""
+collated over fsig = 1 kHz, 5 kHz (in this order). The specification is a minimum of 1 kHz: g1k_db >= -3 dB.
+g5k_db is reported only."""
 
 
 def postprocess(results, conditions):

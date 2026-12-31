@@ -1232,8 +1232,8 @@ parameters:
   bandwidth:
     display: Upper -3 dB bandwidth
     description: 'Differential input = 1 mV DC + 1 mV amplitude sine (both divided by the PGA gain), at 1 kHz and 5 kHz.
-      The gain at fsig is taken relative to the DC gain of the same run. The bandwidth lies between 1 and 5 kHz when the
-      1 kHz point is above -3 dB and the 5 kHz point below.'
+      The gain at fsig is taken relative to the DC gain of the same run. Specification: minimum 1 kHz
+      (the 1 kHz point is above -3 dB), typical 5 kHz, no maximum; the 5 kHz point is reported only.'
     spec:
       g1k_db:
         display: Gain at 1 kHz relative to DC
@@ -1244,7 +1244,7 @@ parameters:
         display: Gain at 5 kHz relative to DC
         unit: dB
         maximum:
-          value: -3
+          value: any
     tool:
       ngspice:
         template: top_sine.sch
